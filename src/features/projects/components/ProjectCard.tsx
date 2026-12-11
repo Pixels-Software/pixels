@@ -52,6 +52,14 @@ export function ProjectCard({
             <span className="bg-terracotta px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
               {project.category}
             </span>
+            {project.category === "UI/UX DESIGN" &&
+            project.isThumbnails &&
+            project.thumbnails &&
+            project.thumbnails.length > 0 ? (
+              <span className="bg-[#1C1C1C] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
+                THUMBS // {String(project.thumbnails.length).padStart(2, "0")}
+              </span>
+            ) : null}
           </div>
         </div>
 

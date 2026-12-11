@@ -199,13 +199,14 @@
 // }
 "use client";
 
-import { useRef, type JSX } from "react";
+import { useRef, useState, type JSX } from "react";
 import Image from "next/image";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { useUiStore } from "@/store/useUiStore";
-import type { ProjectItem, ProjectScopeOption } from "@/types";
+import { cn } from "@/utils/cn";
+import type { ProjectItem, ProjectScopeOption, ProjectThumbnail } from "@/types";
 
 export interface ProjectModalProps {
   readonly project: ProjectItem | null;
@@ -233,12 +234,45 @@ export default function ProjectModal({
 }: ProjectModalProps): JSX.Element {
   const openContact = useUiStore((s) => s.openContact);
   const previousProjectRef = useRef<ProjectItem | null>(project);
+  const [selectedThumbIndex, setSelectedThumbIndex] = useState<number>(0);
 
-  if (project) {
+  if (project && project.id !== previousProjectRef.current?.id) {
+    previousProjectRef.current = project;
+    setSelectedThumbIndex(0);
+  } else if (project) {
     previousProjectRef.current = project;
   }
 
   const activeProject = project ?? previousProjectRef.current;
+
+  const hasUiUxThumbnails = Boolean(
+    activeProject &&
+      activeProject.category === "UI/UX DESIGN" &&
+      activeProject.isThumbnails &&
+      activeProject.thumbnails &&
+      activeProject.thumbnails.length > 0
+  );
+
+  const galleryItems: readonly ProjectThumbnail[] =
+    activeProject && hasUiUxThumbnails && activeProject.thumbnails
+      ? [
+          {
+            src: activeProject.imageSrc,
+            alt: activeProject.imageAlt,
+            label: "COVER",
+          },
+          ...activeProject.thumbnails,
+        ]
+      : activeProject
+        ? [
+            {
+              src: activeProject.imageSrc,
+              alt: activeProject.imageAlt,
+            },
+          ]
+        : [];
+
+  const activeMedia = galleryItems[selectedThumbIndex] ?? galleryItems[0];
 
   return (
     <Modal
@@ -247,19 +281,68 @@ export default function ProjectModal({
       title={activeProject?.title ?? "PROJECT DOSSIER"}
       badge={activeProject ? `${activeProject.code} // ${activeProject.category}` : undefined}
     >
-      {activeProject ? (
+      {activeProject && activeMedia ? (
         <div className="space-y-5 sm:space-y-6 ">
-          <div className="relative w-full overflow-hidden bg-[#1C1C1C]">
-            <Image
-              src={activeProject.imageSrc}
-              alt={activeProject.imageAlt}
-              width={0}
-              height={0}
-              sizes="(max-width: 1024px) 100vw, 860px"
-              placeholder="blur"
-              blurDataURL={activeProject.blurDataURL}
-              className="h-auto w-full object-cover contrast-125"
-            />
+          <div className="space-y-3">
+            <div className="relative w-full overflow-hidden bg-[#1C1C1C]">
+              <Image
+                src={activeMedia.src}
+                alt={activeMedia.alt}
+                width={0}
+                height={0}
+                sizes="(max-width: 1024px) 100vw, 860px"
+                placeholder="blur"
+                blurDataURL={activeProject.blurDataURL}
+                className="h-auto w-full object-cover contrast-125"
+              />
+            </div>
+
+            {hasUiUxThumbnails && galleryItems.length > 1 ? (
+              <div
+                role="listbox"
+                aria-label={`${activeProject.title} UI/UX thumbnails`}
+                className="grid grid-cols-3 gap-2.5 px-4 sm:grid-cols-4 md:grid-cols-5"
+              >
+                {galleryItems.map((thumb, idx) => {
+                  const isActive = idx === selectedThumbIndex;
+                  return (
+                    <button
+                      key={`${thumb.src}-${idx}`}
+                      type="button"
+                      role="option"
+                      aria-selected={isActive}
+                      onClick={() => setSelectedThumbIndex(idx)}
+                      className={cn(
+                        "group relative aspect-[16/10] overflow-hidden border-2 bg-[#1C1C1C] text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta",
+                        isActive
+                          ? "border-terracotta shadow-sm"
+                          : "border-[#C8C8C8] opacity-75 hover:border-[#1C1C1C] hover:opacity-100"
+                      )}
+                    >
+                      <Image
+                        src={thumb.src}
+                        alt={thumb.alt}
+                        fill
+                        sizes="180px"
+                        className="object-cover contrast-125"
+                      />
+                      {thumb.label ? (
+                        <span
+                          className={cn(
+                            "absolute bottom-1 left-1 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase",
+                            isActive
+                              ? "bg-terracotta text-[#FFFFFF]"
+                              : "bg-[#1C1C1C]/85 text-[#FFFFFF]"
+                          )}
+                        >
+                          {thumb.label}
+                        </span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
 
           <div className="grid grid-cols-1 gap-3 border-y border-[#1C1C1C] px-4 py-4   font-mono text-xs sm:grid-cols-4 sm:gap-4">

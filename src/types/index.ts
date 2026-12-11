@@ -12,6 +12,12 @@ export interface ProjectMetric {
   readonly value: string;
 }
 
+export interface ProjectThumbnail {
+  readonly src: string;
+  readonly alt: string;
+  readonly label?: string;
+}
+
 export interface ProjectItem {
   readonly id: string;
   readonly code: string;
@@ -28,6 +34,8 @@ export interface ProjectItem {
   readonly imageAlt: string;
   readonly blurDataURL: string;
   readonly demoUrl?: string;
+  readonly isThumbnails?: boolean;
+  readonly thumbnails?: readonly ProjectThumbnail[];
 }
 
 export interface StatMetric {

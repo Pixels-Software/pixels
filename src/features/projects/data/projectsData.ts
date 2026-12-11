@@ -178,6 +178,34 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
     demoUrl: "https://cupofchange.com",
   },
+  {
+    id: "sehatak-medication-companion-platform",
+    code: "PRJ // 07",
+    title: "SEHATAK",
+    category: "WEBSITE DEVELOPMENT",
+    location: "HEALTHCARE // EN+AR",
+    year: "2026",
+    client: "Sehatak Platform",
+    summary:
+      "Smart meal-anchored medication companion and digital healthcare platform with automated Web Push notifications, 1-click Telegram Bot reminders, and full EN/AR localization.",
+    architecturalBrief:
+      "Engineered a full-stack healthcare platform using Next.js 16 (App Router & Turbopack), TypeScript, Tailwind CSS, TanStack Query, Zustand, and Supabase (PostgreSQL, RLS, Edge Functions & pg_cron). Features dynamic meal-anchored dose scheduling, background Service Worker Web Push (VAPID), 1-click Telegram Bot webhooks, appointment & prescription tracking, role-based admin portal, and GSAP motion design.",
+    deliverables: [
+      "Meal-Anchored Dose Scheduling & Adherence Metrics",
+      "Web Push (Service Worker + VAPID) & Telegram 1-Click Bot",
+      "Next.js 16, Supabase (RLS + pg_cron) & Admin Portal",
+      "Full i18n (/ar & /en RTL/LTR) & GSAP Motion System",
+    ],
+    metrics: [
+      { label: "FRAMEWORK", value: "NEXT 16" },
+      { label: "ALERTS", value: "PUSH + TG" },
+      { label: "LOCALES", value: "AR // EN" },
+    ],
+    imageSrc: "/images/Projects/project-08.webp",
+    imageAlt: "Sehatak smart meal-anchored medication companion and digital healthcare platform interface",
+    blurDataURL: MONOCHROME_BLUR_DATA_URL,
+    demoUrl: "https://go-sehetak.vercel.app/"
+  },
   // {
   //   id: "denty-white-dental-platform",
   //   code: "PRJ // 07",
