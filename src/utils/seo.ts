@@ -55,7 +55,7 @@ const SEO_KEYWORDS: readonly string[] = [
 
 export function buildRootMetadata(): Metadata {
   const baseUrl = new URL(SITE_CONFIG.url);
-  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
   const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
   return {
@@ -125,7 +125,9 @@ export function buildRootMetadata(): Metadata {
     },
     verification: {
       ...(googleVerification ? { google: googleVerification } : {}),
-      ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+      ...(bingVerification
+        ? { other: { "msvalidate.01": bingVerification } }
+        : {}),
     },
     other: {
       language: "English",

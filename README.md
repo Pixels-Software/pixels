@@ -7,13 +7,13 @@
 
 ## 1. Visual Identity & Design System
 
-| Token | Hex | Role |
-| :--- | :--- | :--- |
-| **Canvas** | `#F4F4F2` | Primary architectural light-mode surface |
-| **Charcoal** | `#1C1C1C` | Structural typography, borders, and dark monolith panels |
-| **Concrete** | `#C8C8C8` | Secondary structural panels and hairline dividers |
+| Token                  | Hex       | Role                                                                                  |
+| :--------------------- | :-------- | :------------------------------------------------------------------------------------ |
+| **Canvas**             | `#F4F4F2` | Primary architectural light-mode surface                                              |
+| **Charcoal**           | `#1C1C1C` | Structural typography, borders, and dark monolith panels                              |
+| **Concrete**           | `#C8C8C8` | Secondary structural panels and hairline dividers                                     |
 | **Terracotta / Olive** | `#52773b` | Primary brand accent (WCAG AA calibrated, strictly paired with `#FFFFFF` foregrounds) |
-| **Pure White** | `#FFFFFF` | High-contrast foreground over `#52773b` and `#1C1C1C` |
+| **Pure White**         | `#FFFFFF` | High-contrast foreground over `#52773b` and `#1C1C1C`                                 |
 
 - **Typography:** `Chakra Petch` (uppercase display headings) + `JetBrains Mono` (technical coordinates, indices, and telemetry metadata) loaded via `next/font/google` with `display: "swap"`.
 - **Geometry:** Custom 45-degree CSS `clip-path` chamfers (`chamfer-tl`, `chamfer-tr`, `chamfer-br`, `chamfer-bl`, `chamfer-tl-br`, `chamfer-tr-bl`, `chamfer-all`) and 1px structural blueprint grids.
@@ -99,6 +99,7 @@ pixels/
 ## 4. Getting Started
 
 ### Prerequisites
+
 - **Node.js** `>= 20.x`
 - **npm** `>= 10.x`
 
@@ -130,7 +131,7 @@ TELEGRAM_CHAT_ID=
 ALERTS_WEBHOOK_SECRET=
 
 # Optional Search Engine Verification
-NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
+GOOGLE_SITE_VERIFICATION=
 NEXT_PUBLIC_BING_SITE_VERIFICATION=
 ```
 
