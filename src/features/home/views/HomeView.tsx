@@ -1,23 +1,21 @@
 import type { JSX } from "react";
 import { HeroSection } from "@/features/home/components/HeroSection";
-import { StatsPhilosophySection } from "@/features/home/components/StatsPhilosophySection";
+import { AboutPixelsSection } from "@/features/home/components/AboutPixelsSection";
 import { ServicesGridSection } from "@/features/home/components/ServicesGridSection";
-import { PrinciplesAccordionSection } from "@/features/home/components/PrinciplesAccordionSection";
+import { HowWeWorkSection } from "@/features/home/components/HowWeWorkSection";
 import { ProjectsSection } from "@/features/home/components/ProjectsSection";
-import { FoundersSection } from "@/features/home/components/FoundersSection";
-import { FaqAccordionSection } from "@/features/home/components/FaqAccordionSection";
+import { FaqSection } from "@/features/home/components/FaqSection";
 import { CtaBannerSection } from "@/features/home/components/CtaBannerSection";
 
 export function HomeView(): JSX.Element {
   return (
     <main id="main-content" className="flex-1 bg-[#F4F4F2] text-[#1C1C1C]">
       <HeroSection />
-      <StatsPhilosophySection />
+      <AboutPixelsSection />
       <ServicesGridSection />
-      <PrinciplesAccordionSection />
+      <HowWeWorkSection />
       <ProjectsSection />
-      <FoundersSection />
-      <FaqAccordionSection />
+      <FaqSection />
       <CtaBannerSection />
     </main>
   );

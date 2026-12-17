@@ -10,7 +10,7 @@ import { STATS_METRICS } from "@/features/home/data/studioData";
 import { ensureGsapRegistered } from "@/lib/gsap-registry";
 import { useUiStore } from "@/store/useUiStore";
 
-export function StatsPhilosophySection(): JSX.Element {
+export function AboutPixelsSection(): JSX.Element {
   const sectionRef = useRef<HTMLElement | null>(null);
   const counterRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const prefersReducedMotion = useReducedMotion();
@@ -66,8 +66,8 @@ export function StatsPhilosophySection(): JSX.Element {
 
       <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12 2xl:px-16">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 font-mono text-[11px] tracking-[0.16em] text-[#C8C8C8] uppercase sm:mb-10 sm:text-xs 2xl:mb-12 2xl:text-[13px]">
-          <span>01 // DIGITAL CREATIVE STUDIO</span>
-          <span className="hidden sm:inline">DESIGNING · DEVELOPING · DELIVERING</span>
+          <span>01 // ABOUT PIXELS</span>
+          <span className="hidden sm:inline">DESIGNING · BUILDING · GROWING BUSINESSES</span>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 2xl:gap-10">
@@ -140,31 +140,27 @@ export function StatsPhilosophySection(): JSX.Element {
 
               <div className="relative z-10 space-y-5 sm:space-y-6">
                 <span className="inline-block bg-[#1C1C1C] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.18em] text-[#FFFFFF] uppercase sm:text-[11px]">
-                  STUDIO DOCTRINE // 2025–2026
-
+                  WHO WE ARE // PIXELS STUDIO
                 </span>
 
                 <h2
                   id="stats-heading"
                   className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-4xl xl:text-5xl 2xl:text-6xl"
                 >
-                  CREATIVE THINKING. ENGINEERED DIGITAL EXPERIENCES.
+                  WE TURN YOUR IDEAS INTO REAL DIGITAL PRODUCTS.
                 </h2>
 
                 <p className="max-w-xl font-sans text-[13px] leading-relaxed text-[#1C1C1C]/90 sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]">
-                  PIXELS TECH bridges creative thinking with technology and software engineering.
-                  We combine purposeful design, thoughtful user experiences,
-                  and reliable development to transform ideas into digital
-                  products. From websites and mobile applications to brand
-                  identities and UI/UX, we build with clarity, precision,
-                  and purpose — no unnecessary complexity, just meaningful
-                  digital solutions.
+                  PIXELS is a digital studio that builds websites, mobile apps,
+                  and brand identities for growing businesses. We keep things
+                  simple, fast, and easy to use — so your customers get what
+                  they need and your business stands out.
                 </p>
               </div>
 
               <div className="relative z-10 mt-8 flex flex-col justify-between gap-4 border-t border-[#1C1C1C]/30 pt-6 sm:mt-10 sm:flex-row sm:items-center">
                 <div className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#1C1C1C] uppercase">
-                  CLEAN CODE // BUILT TO SCALE
+                  SIMPLE PROCESS // BUILT TO GROW
                 </div>
 
                 <Button

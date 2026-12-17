@@ -114,7 +114,7 @@ export function HeroSection(): JSX.Element {
             {/* Body Copy */}
             <div className="px-4 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-7">
               <p className="max-w-lg font-mono text-xs leading-[1.65] font-medium text-[#FFFFFF] sm:text-[13px]">
-                Every project is powered by smart technology, thoughtful design, and seamless execution — delivering scalable software solutions that turn complex ideas into meaningful digital experiences.
+                We design and build fast websites, mobile apps, and clear brand identities — easy for your customers to use and built to grow your business.
               </p>
             </div>
           </div>
@@ -134,9 +134,7 @@ export function HeroSection(): JSX.Element {
           {/* Lower Portion of Orange Polygon (Below Horizon Line, Aligned with Left #F4F4F2 Panel) */}
           <div className="flex flex-1 flex-col justify-between px-5 pt-6 pb-6 md:px-6 md:pt-7 md:pb-7 lg:px-8 lg:pt-8 lg:pb-8 xl:px-9 xl:pt-9 2xl:px-12 2xl:pt-11 2xl:pb-10">
             <p className="max-w-[440px] font-mono text-[11px] leading-[1.6] font-medium text-[#FFFFFF] lg:text-xs xl:text-[13px] 2xl:max-w-[520px] 2xl:text-sm">
-              Every project runs on a unified digital framework — shared engineering
-              standards, strategic design, and strict execution — ensuring websites,
-              mobile apps, and brand systems all ship with absolute precision.
+              We design and build fast websites, mobile apps, and clear brand identities — easy for your customers to use and built to grow your business.
             </p>
           </div>
         </div>

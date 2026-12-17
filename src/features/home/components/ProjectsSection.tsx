@@ -40,13 +40,13 @@ export function ProjectsSection(): JSX.Element {
         >
           <SectionHeader
             index="04"
-            eyebrow="DEPLOYED PROJECTS"
-            title="GOOD IDEAS. GREAT EXECUTION."
-            description="A collection of websites, applications, brand identities, and creative work built through thoughtful design, technology, and attention to detail."
+            eyebrow="OUR WORK"
+            title="PROJECTS WE BUILT."
+            description="Real websites, mobile apps, and brand identities we created for businesses — built to look great, load fast, and bring real results."
           />
 
           <p className="font-mono text-xs tracking-[0.16em] text-[#1C1C1C]/70 uppercase">
-            OUR WORK // SELECTED PROJECTS
+            PORTFOLIO // SELECTED WORK
           </p>
         </div>
 

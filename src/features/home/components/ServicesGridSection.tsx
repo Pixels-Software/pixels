@@ -20,20 +20,20 @@ export function ServicesGridSection(): JSX.Element {
             <div id="services-heading">
               <SectionHeader
                 index="02"
-                eyebrow="CAPABILITIES MATRIX"
-                title="DIGITAL PRODUCTS. DISTINCTIVE IDENTITIES."
-                description="Four specialized creative and technical disciplines combining software engineering, user-centered design, and strategic brand development to transform ideas into impactful digital experiences."
+                eyebrow="OUR SERVICES"
+                title="WHAT WE BUILD FOR YOUR BUSINESS."
+                description="Whether you need a new website, a mobile app, a fresh brand identity, or a better user experience — our team handles everything from idea to launch."
               />
             </div>
 
             <div className="mt-7 space-y-2 border-t border-[#1C1C1C] pt-5 font-mono text-xs text-[#1C1C1C]/80 sm:mt-8 sm:pt-6">
               <p className="font-bold tracking-[0.16em] text-[#1C1C1C] uppercase">
-                STANDARD DELIVERABLE SPECS
+                INCLUDED WITH EVERY PROJECT
               </p>
-              <p>• MODERN WEB &amp; MOBILE ARCHITECTURES</p>
-              <p>• RESPONSIVE &amp; USER-CENTERED INTERFACES</p>
-              <p>• SCALABLE SOFTWARE DEVELOPMENT</p>
-              <p>• CONSISTENT BRAND IDENTITY SYSTEMS</p>
+              <p>• FAST, MOBILE-FRIENDLY WEBSITES</p>
+              <p>• EASY-TO-USE MOBILE &amp; WEB APPS</p>
+              <p>• MEMORABLE LOGOS &amp; BRAND SYSTEMS</p>
+              <p>• CLEAN DESIGN THAT TURNS VISITORS INTO CLIENTS</p>
             </div>
           </div>
         </div>
