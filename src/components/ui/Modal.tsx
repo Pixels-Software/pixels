@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type JSX, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type JSX,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -50,7 +57,7 @@ export function Modal({
 
       if (event.key === "Tab" && modalRef.current) {
         const focusable = Array.from(
-          modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+          modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
         );
         if (focusable.length === 0) return;
 
@@ -80,12 +87,12 @@ export function Modal({
     ["--chamfer-size" as string]: "28px",
   };
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       {isOpen ? (
         <motion.div
           key="modal-overlay"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -120,7 +127,7 @@ export function Modal({
             <div className="sticky top-0 z-20 flex items-start justify-between bg-[#F4F4F2] px-4 py-4 ">
               <div className="flex flex-wrap items-center gap-1 sm:gap-3">
                 {badge ? (
-                  <span className="bg-terracotta px-2.5 py-1 font-mono text-[9px] sm:text-[11px] font-bold tracking-[0.16em] text-[#1C1C1C] uppercase">
+                  <span className="bg-terracotta px-2.5 py-1 font-mono text-[9px] sm:text-[11px] font-bold tracking-[0.16em] text-[#F4F4F2] uppercase">
                     {badge}
                   </span>
                 ) : null}
@@ -148,4 +155,10 @@ export function Modal({
       ) : null}
     </AnimatePresence>
   );
+
+  if (typeof document === "undefined") {
+    return modalContent;
+  }
+
+  return createPortal(modalContent, document.body);
 }
