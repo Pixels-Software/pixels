@@ -1,4 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import type { JSX, ReactNode } from "react";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
           <QuickCommsDock />
           <SplitFooter />
           <Analytics />
+          <SpeedInsights />
         </AppProviders>
       </body>
     </html>
