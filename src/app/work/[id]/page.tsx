@@ -27,7 +27,6 @@ export async function generateMetadata({
   }
 
   const pageUrl = `${SITE_CONFIG.url}/work/${project.id}`;
-  const projectImageUrl = `${SITE_CONFIG.url}${project.imageSrc}`;
   const ogTitle = `${project.title} — ${SITE_CONFIG.name} Case Study`;
 
   return {
@@ -50,30 +49,11 @@ export async function generateMetadata({
       siteName: SITE_CONFIG.name,
       title: ogTitle,
       description: project.summary,
-      images: [
-        {
-          url: projectImageUrl,
-          secureUrl: projectImageUrl,
-          width: 1200,
-          height: 675,
-          alt: project.imageAlt,
-          type: "image/webp",
-        },
-        {
-          url: `${SITE_CONFIG.url}/og-image.png`,
-          secureUrl: `${SITE_CONFIG.url}/og-image.png`,
-          width: 1200,
-          height: 630,
-          alt: `${SITE_CONFIG.name} — ${project.title}`,
-          type: "image/png",
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description: project.summary,
-      images: [projectImageUrl],
     },
   };
 }
