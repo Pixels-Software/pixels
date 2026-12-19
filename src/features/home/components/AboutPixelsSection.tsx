@@ -147,14 +147,15 @@ export function AboutPixelsSection(): JSX.Element {
                   id="stats-heading"
                   className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-4xl xl:text-5xl 2xl:text-6xl"
                 >
-                  WE TURN YOUR IDEAS INTO REAL DIGITAL PRODUCTS.
+                  WE BUILD TRUST FIRST — THEN THE TECHNOLOGY THAT BACKS IT.
                 </h2>
 
                 <p className="max-w-xl font-sans text-[13px] leading-relaxed text-[#1C1C1C]/90 sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]">
-                  PIXELS is a digital studio that builds websites, mobile apps,
-                  and brand identities for growing businesses. We keep things
-                  simple, fast, and easy to use — so your customers get what
-                  they need and your business stands out.
+                  PIXELS isn&apos;t a factory that takes a brief and disappears
+                  at launch. We act as your dedicated digital partner —
+                  challenging weak assumptions, keeping every step transparent,
+                  and building products designed to grow with your business for
+                  years.
                 </p>
               </div>
 

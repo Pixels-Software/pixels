@@ -19,6 +19,7 @@ export function ServiceCardItem({
 }: ServiceCardItemProps): JSX.Element {
   const prefersReducedMotion = useReducedMotion();
   const isFeatured = Boolean(service.featured);
+  const chamferCorners = ["br", "bl", "tr", "tl"] as const;
 
   return (
     <motion.div
@@ -36,7 +37,7 @@ export function ServiceCardItem({
       {/* Main Chamfered Card */}
       <ChamferedBox
         as="article"
-        chamfer="tr-bl"
+        chamfer={chamferCorners[indexOrder] ?? "tr-bl"}
         chamferSize="24px"
         className={cn(
           "relative flex flex-1 flex-col justify-between p-5 transition-all duration-200 group-hover:shadow-lg sm:p-7 xl:p-8 2xl:p-10",

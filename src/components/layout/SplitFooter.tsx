@@ -17,11 +17,13 @@ interface FooterDirectoryItem {
 }
 
 const FOOTER_DIRECTORY: readonly FooterDirectoryItem[] = [
+  { label: "ABOUT", href: "/about" },
+  { label: "WORK", href: "/work" },
+  { label: "WHY PIXELS", href: "#why-pixels" },
   { label: "SERVICES", href: "#services" },
   { label: "HOW WE WORK", href: "#principles" },
-  { label: "PROJECTS", href: "#projects" },
-  { label: "ABOUT", href: "#stats" },
   { label: "FAQ", href: "#faq" },
+  { label: "PARTNERS", href: "#clients" },
   { label: "CONTACT", action: "contact" },
 ];
 
@@ -203,7 +205,13 @@ export function SplitFooter(): JSX.Element {
                       </button>
                     ) : (
                       <a
-                        href={item.href ? `/${item.href}` : "/"}
+                        href={
+                          item.href
+                            ? item.href.startsWith("/")
+                              ? item.href
+                              : `/${item.href}`
+                            : "/"
+                        }
                         onClick={(event) => {
                           event.preventDefault();
                           if (item.href) {

@@ -19,7 +19,7 @@ export function ServicesGridSection(): JSX.Element {
           <div className="lg:sticky lg:top-24">
             <div id="services-heading">
               <SectionHeader
-                index="02"
+                index="03"
                 eyebrow="OUR SERVICES"
                 title="WHAT WE BUILD FOR YOUR BUSINESS."
                 description="Whether you need a new website, a mobile app, a fresh brand identity, or a better user experience — our team handles everything from idea to launch."

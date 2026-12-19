@@ -20,7 +20,7 @@ import { cn } from "@/utils/cn";
 import type { ProjectItem } from "@/types";
 
 const LazyProjectModal = dynamic(
-  () => import("@/features/projects/components/ProjectModal"),
+  () => import("@/features/projects/_legacy/ProjectModal"),
   { ssr: false },
 );
 
@@ -55,7 +55,9 @@ export function ProjectsExplorer(): JSX.Element {
     );
   }, [activeProjectParam]);
 
-  const [hasOpenedModal, setHasOpenedModal] = useState(Boolean(selectedProject));
+  const [hasOpenedModal, setHasOpenedModal] = useState(
+    Boolean(selectedProject),
+  );
 
   if (selectedProject && !hasOpenedModal) {
     setHasOpenedModal(true);
@@ -134,7 +136,6 @@ export function ProjectsExplorer(): JSX.Element {
         </p>
       </div>
 
-      {/* CSS Sticky Stacked Project Cards (Works identically on Mobile & Desktop) */}
       {filteredProjects.length === 0 ? (
         <div className="border border-[#1C1C1C] bg-[#FFFFFF] p-10 text-center font-mono text-xs text-[#1C1C1C]/70 uppercase">
           NO PROJECTS IN THIS CATEGORY YET.
@@ -272,7 +273,6 @@ export function ProjectsExplorer(): JSX.Element {
         </div>
       )}
 
-      {/* Lazy-Loaded Off-Screen Project Detail Modal */}
       {hasOpenedModal ? (
         <LazyProjectModal
           project={selectedProject}

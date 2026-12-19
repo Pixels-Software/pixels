@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from "@/utils/seo";
+
 /**
  * PIXELS Incident Alert Service
  * Dispatches real-time critical error notifications to Telegram Bot
@@ -127,6 +129,90 @@ export async function sendContactLeadAlert(lead: {
     return res.ok;
   } catch (err) {
     console.error("[Alerts] Failed to send contact lead to Telegram:", err);
+    return false;
+  }
+}
+
+/**
+ * Dispatches a formatted new client lead email via Resend REST API
+ */
+export async function sendContactLeadEmail(lead: {
+  name: string;
+  email: string;
+  phone: string;
+  company?: string;
+  scope: string;
+  budget: string;
+  message: string;
+  referenceCode: string;
+}): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    console.warn("[Alerts] RESEND_API_KEY not configured.");
+    return false;
+  }
+
+  const toEmail = (
+    process.env.CONTACT_TO_EMAIL?.trim() || SITE_CONFIG.email
+  ).toLowerCase();
+  const fromAddress =
+    process.env.RESEND_FROM_EMAIL?.trim() || "onboarding@resend.dev";
+  const safeSenderName = lead.name.replace(/[\r\n<>"]/g, "").trim() || "Client";
+  const fromEmail = fromAddress.includes("<")
+    ? fromAddress
+    : `${safeSenderName} via PIXELS <${fromAddress}>`;
+
+  const subject = `[${lead.referenceCode}] New Project Inquiry — ${lead.name} (${lead.scope})`;
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; border: 1px solid #1C1C1C; background: #F4F4F2; color: #1C1C1C;">
+      <div style="background: #1C1C1C; color: #FFFFFF; padding: 20px 24px;">
+        <p style="margin: 0; font-size: 11px; letter-spacing: 0.16em; color: #69984b; font-weight: bold;">NEW CLIENT INQUIRY // ${escapeHtml(lead.referenceCode)}</p>
+        <h2 style="margin: 6px 0 0; font-size: 20px; text-transform: uppercase;">${escapeHtml(lead.name)}</h2>
+      </div>
+      <div style="padding: 24px; background: #FFFFFF;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr><td style="padding: 8px 0; font-weight: bold; width: 130px;">Email:</td><td><a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Phone:</td><td>${escapeHtml(lead.phone)}</td></tr>
+          ${lead.company ? `<tr><td style="padding: 8px 0; font-weight: bold;">Company:</td><td>${escapeHtml(lead.company)}</td></tr>` : ""}
+          <tr><td style="padding: 8px 0; font-weight: bold;">Service:</td><td>${escapeHtml(lead.scope)}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Budget:</td><td>${escapeHtml(lead.budget)}</td></tr>
+        </table>
+        <div style="margin-top: 20px; padding: 16px; background: #F4F4F2; border-left: 3px solid #69984b;">
+          <p style="margin: 0 0 8px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Project Brief</p>
+          <p style="margin: 0; white-space: pre-wrap; line-height: 1.6;">${escapeHtml(lead.message)}</p>
+        </div>
+      </div>
+    </div>
+  `.trim();
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      signal: AbortSignal.timeout(7000),
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [toEmail],
+        reply_to: lead.email,
+        subject,
+        html,
+      }),
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text().catch(() => "");
+      console.error("[Alerts] Resend email error:", res.status, errorText);
+      return false;
+    }
+
+    console.info("[Alerts] Resend email sent successfully to", toEmail);
+    return true;
+  } catch (err) {
+    console.error("[Alerts] Failed to send contact lead email:", err);
     return false;
   }
 }

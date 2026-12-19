@@ -3,6 +3,7 @@ import {
   SERVICES_LIST,
 } from "@/features/home/data/studioData";
 import { FEATURED_PROJECTS } from "@/features/projects/data/projectsData";
+import type { ProjectItem } from "@/types";
 import { SITE_CONFIG } from "@/utils/seo";
 
 /**
@@ -157,9 +158,171 @@ export function buildStructuredDataJson(): string {
             image: toAbsolute(project.imageSrc),
             dateCreated: project.year,
             creator: { "@id": ORG_ID },
-            ...(project.demoUrl ? { url: project.demoUrl } : {}),
+            url: toAbsolute(`/work/${project.id}`),
+            ...(project.demoUrl ? { sameAs: project.demoUrl } : {}),
           },
         })),
+      },
+    ],
+  };
+
+  return JSON.stringify(payload).replace(/</g, "\\u003c");
+}
+
+export function buildWorkPageJsonLd(): string {
+  const workUrl = toAbsolute("/work");
+  const payload = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${workUrl}/#webpage`,
+        url: workUrl,
+        name: `Work & Case Studies | ${SITE_CONFIG.name}`,
+        description:
+          "Explore selected websites, SaaS platforms, and digital products engineered by PIXELS TECH.",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        breadcrumb: { "@id": `${workUrl}/#breadcrumb` },
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${workUrl}/#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_CONFIG.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: workUrl,
+          },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${workUrl}/#list`,
+        name: "PIXELS TECH Case Studies",
+        itemListElement: FEATURED_PROJECTS.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: toAbsolute(`/work/${project.id}`),
+          name: toTitleCase(project.title),
+          image: toAbsolute(project.imageSrc),
+        })),
+      },
+    ],
+  };
+
+  return JSON.stringify(payload).replace(/</g, "\\u003c");
+}
+
+export function buildCaseStudyJsonLd(project: ProjectItem): string {
+  const pageUrl = toAbsolute(`/work/${project.id}`);
+  const imageUrl = toAbsolute(project.imageSrc);
+
+  const payload = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${pageUrl}/#case-study`,
+        url: pageUrl,
+        name: `${toTitleCase(project.title)} — Case Study`,
+        headline: project.title,
+        description: project.summary,
+        abstract: project.architecturalBrief,
+        image: {
+          "@type": "ImageObject",
+          url: imageUrl,
+        },
+        dateCreated: project.year,
+        genre: project.category,
+        keywords: [
+          project.title,
+          project.category,
+          project.client,
+          ...project.deliverables,
+        ].join(", "),
+        creator: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+        ...(project.demoUrl ? { sameAs: project.demoUrl } : {}),
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_CONFIG.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: toAbsolute("/work"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: toTitleCase(project.title),
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+
+  return JSON.stringify(payload).replace(/</g, "\\u003c");
+}
+
+export function buildAboutPageJsonLd(): string {
+  const aboutUrl = toAbsolute("/about");
+  const payload = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${aboutUrl}/#webpage`,
+        url: aboutUrl,
+        name: `About ${SITE_CONFIG.name}`,
+        description:
+          "Learn how PIXELS TECH builds long-term technical partnerships, engineered digital products, and transparent client relationships.",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        mainEntity: { "@id": ORG_ID },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: toAbsolute("/images/about/about-precision.webp"),
+        },
+        breadcrumb: { "@id": `${aboutUrl}/#breadcrumb` },
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${aboutUrl}/#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_CONFIG.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "About",
+            item: aboutUrl,
+          },
+        ],
       },
     ],
   };

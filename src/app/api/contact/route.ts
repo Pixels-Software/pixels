@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { sendContactLeadAlert } from "@/lib/alerts";
+import { sendContactLeadAlert, sendContactLeadEmail } from "@/lib/alerts";
 import {
   checkRateLimit,
   contactFormSchema,
@@ -139,14 +139,21 @@ export async function POST(
 
   const referenceCode = generateReferenceCode("PXL");
 
-  // Send real-time instant notification to Telegram Bot
-  try {
-    await sendContactLeadAlert({
-      ...sanitizedRecord,
-      referenceCode,
-    });
-  } catch (err) {
-    console.error("[Contact Route] Failed to send Telegram lead alert:", err);
+  // Dispatch lead via Email (primary) and Telegram (secondary) in parallel
+  const leadPayload = {
+    ...sanitizedRecord,
+    referenceCode,
+  };
+
+  const results = await Promise.allSettled([
+    sendContactLeadEmail(leadPayload),
+    sendContactLeadAlert(leadPayload),
+  ]);
+
+  for (const result of results) {
+    if (result.status === "rejected") {
+      console.error("[Contact Route] Lead notification dispatch failed:", result.reason);
+    }
   }
 
   return NextResponse.json(

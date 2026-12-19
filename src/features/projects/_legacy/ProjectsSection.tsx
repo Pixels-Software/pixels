@@ -2,7 +2,7 @@ import { Suspense, type JSX } from "react";
 import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { SectionErrorBoundary } from "@/components/shared/ErrorBoundary";
-import { ProjectsExplorer } from "@/features/projects/components/ProjectsExplorer";
+import { ProjectsExplorer } from "@/features/projects/_legacy/ProjectsExplorer";
 import { FEATURED_PROJECTS } from "@/features/projects/data/projectsData";
 
 function ProjectsFallbackSkeleton(): JSX.Element {

@@ -30,6 +30,11 @@ export interface ProjectItem {
   readonly architecturalBrief: string;
   readonly deliverables: readonly string[];
   readonly metrics: readonly ProjectMetric[];
+  readonly testimonial?: {
+    readonly quote: string;
+    readonly author: string;
+    readonly role: string;
+  };
   readonly imageSrc: string;
   readonly imageAlt: string;
   readonly blurDataURL: string;
@@ -135,6 +140,35 @@ export interface FounderItem {
   readonly githubUrl?: string;
   readonly linkedinUrl?: string;
   readonly featured?: boolean;
+}
+
+export interface ClientPartnerItem {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly sector: string;
+  readonly logoSrc: string;
+  readonly logoAlt: string;
+  readonly logoWidth: number;
+  readonly logoHeight: number;
+  readonly headline: string;
+  readonly story: string;
+  readonly deliverables: readonly string[];
+  readonly websiteUrl: string;
+  readonly testimonial?: {
+    readonly quote: string;
+    readonly author: string;
+    readonly role: string;
+  };
+}
+
+export interface WhyPixelsPillar {
+  readonly id: string;
+  readonly index: string;
+  readonly tag: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly contrastNote: string;
 }
 
 export interface FaqItem {

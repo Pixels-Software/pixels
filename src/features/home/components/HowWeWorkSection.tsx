@@ -21,7 +21,7 @@ export function HowWeWorkSection(): JSX.Element {
         <div className="mb-10 pb-2 sm:mb-14">
           <div id="principles-heading">
             <SectionHeader
-              index="03"
+              index="04"
               eyebrow="HOW WE WORK"
               title="4 SIMPLE STEPS FROM IDEA TO LAUNCH."
               description="No confusing jargon or complicated steps. Here is how our company takes your idea and turns it into a finished product."

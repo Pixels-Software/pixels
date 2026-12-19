@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import {
+  CLIENT_PARTNERS,
   FAQ_LIST,
   PRINCIPLES_LIST,
   SERVICES_LIST,
   STATS_METRICS,
+  WHY_PIXELS_PILLARS,
 } from "@/features/home/data/studioData";
 import { FEATURED_PROJECTS } from "@/features/projects/data/projectsData";
 import { SITE_CONFIG } from "@/utils/seo";
@@ -28,11 +30,19 @@ function buildLlmsTxt(): string {
       `- **${principle.index}. ${principle.title}:** ${principle.summary}`,
   ).join("\n");
 
+  const partnerLines = CLIENT_PARTNERS.map(
+    (partner) =>
+      `- [${partner.name}](${partner.websiteUrl}) (${partner.sector}): ${partner.story}`,
+  ).join("\n");
+
+  const whyLines = WHY_PIXELS_PILLARS.map(
+    (pillar) => `- **${pillar.index}. ${pillar.title}:** ${pillar.summary}`,
+  ).join("\n");
+
   const projectLines = FEATURED_PROJECTS.map((project) => {
-    const label = project.demoUrl
-      ? `[${project.title}](${project.demoUrl})`
-      : project.title;
-    return `- ${label} (${project.category}, ${project.location}): ${project.summary}`;
+    const caseStudyUrl = `${baseUrl}/work/${project.id}`;
+    const liveSuffix = project.demoUrl ? ` | [Live Site](${project.demoUrl})` : "";
+    return `- [${project.title}](${caseStudyUrl})${liveSuffix} (${project.category}, ${project.location}): ${project.summary}`;
   }).join("\n");
 
   const faqLines = FAQ_LIST.map(
@@ -44,16 +54,25 @@ function buildLlmsTxt(): string {
 > ${SITE_CONFIG.description} Dedicated in-house engineering and design team serving clients in Egypt, MENA/GCC, and worldwide with zero outsourcing and 100% client IP ownership.
 
 ## Core Pages & Sections
-- [Home & Portfolio](${baseUrl}/): Studio overview, services, process, selected projects, and FAQ.
+- [Home](${baseUrl}/): Company overview, trusted partner spotlight (DINAMO), why choose PIXELS, services, process, and FAQ.
+- [About PIXELS](${baseUrl}/about): Company philosophy, direct-partnership model, and mutual fit principles.
+- [Trusted Partners](${baseUrl}/#clients): Active long-term technology partnerships including DINAMO.
+- [Why PIXELS](${baseUrl}/#why-pixels): Business-first clarity, zero handoffs, radical transparency, and long-term post-launch partnership.
 - [Services](${baseUrl}/#services): Web development, mobile app development, branding & visual identity, UI/UX design.
 - [How We Work](${baseUrl}/#principles): 4-step delivery workflow from strategy to launch and 30-day support.
-- [Selected Projects](${baseUrl}/#projects): Live websites, SaaS platforms, and digital products delivered for real clients.
+- [Work & Case Studies](${baseUrl}/work): Full archive of websites, SaaS platforms, and digital products delivered for clients.
 - [FAQ](${baseUrl}/#faq): Delivery timelines, 40/30/30 milestone payments, 100% IP ownership, and 30-day post-launch support.
 - [Privacy Policy](${baseUrl}/privacy-policy): Data protection and privacy practices.
 - [Terms of Service](${baseUrl}/terms): Contractual terms, IP transfer, and delivery commitments.
 
 ## Key Studio Metrics
 ${statsLines}
+
+## Why Choose PIXELS
+${whyLines}
+
+## Trusted Partners
+${partnerLines}
 
 ## Services
 ${serviceLines}

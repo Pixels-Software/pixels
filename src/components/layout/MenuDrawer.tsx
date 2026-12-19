@@ -18,12 +18,13 @@ interface MenuGridItem {
 }
 
 const MENU_GRID_ITEMS: readonly MenuGridItem[] = [
-  { number: "01", label: "EXPERIENCE", href: "#stats" },
-  { number: "02", label: "SERVICES", href: "#services" },
-  { number: "03", label: "PRINCIPLES", href: "#principles" },
-  { number: "04", label: "PROJECTS", href: "#projects" },
-  { number: "05", label: "FOUNDERS", href: "#team" },
+  { number: "01", label: "ABOUT PIXELS", href: "/about" },
+  { number: "02", label: "WORK // CASES", href: "/work" },
+  { number: "03", label: "WHY PIXELS", href: "#why-pixels" },
+  { number: "04", label: "SERVICES", href: "#services" },
+  { number: "05", label: "HOW WE WORK", href: "#principles" },
   { number: "06", label: "FAQ // SLA", href: "#faq" },
+  { number: "07", label: "PARTNERS", href: "#clients" },
 ];
 
 const FOCUSABLE_SELECTOR =

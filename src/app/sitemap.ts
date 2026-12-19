@@ -8,6 +8,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (project) => `${SITE_CONFIG.url}${project.imageSrc}`,
   );
 
+  const projectEntries: MetadataRoute.Sitemap = FEATURED_PROJECTS.map(
+    (project) => {
+      const thumbImages = (project.thumbnails ?? []).map(
+        (thumb) => `${SITE_CONFIG.url}${thumb.src}`,
+      );
+      return {
+        url: `${SITE_CONFIG.url}/work/${project.id}`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        images: Array.from(
+          new Set([`${SITE_CONFIG.url}${project.imageSrc}`, ...thumbImages]),
+        ),
+      };
+    },
+  );
+
   return [
     {
       url: SITE_CONFIG.url,
@@ -20,6 +37,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...projectImages,
       ],
     },
+    {
+      url: `${SITE_CONFIG.url}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [
+        `${SITE_CONFIG.url}/images/about/about-precision.webp`,
+        `${SITE_CONFIG.url}/images/about/about-partnership.webp`,
+        `${SITE_CONFIG.url}/images/about/about-longevity.webp`,
+      ],
+    },
+    {
+      url: `${SITE_CONFIG.url}/work`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: projectImages,
+    },
+    ...projectEntries,
     {
       url: `${SITE_CONFIG.url}/privacy-policy`,
       lastModified,

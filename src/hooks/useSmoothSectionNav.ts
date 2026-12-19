@@ -17,11 +17,16 @@ export function useSmoothSectionNav(): UseSmoothSectionNavResult {
 
   const navigateToSection = useCallback(
     (hashHref: string, beforeNavigate?: () => void): void => {
+      beforeNavigate?.();
+
+      if (hashHref.startsWith("/")) {
+        router.push(hashHref);
+        return;
+      }
+
       const normalizedHash = hashHref.startsWith("#")
         ? hashHref
         : `#${hashHref}`;
-
-      beforeNavigate?.();
 
       if (pathname === "/") {
         smoothScrollToHash(normalizedHash);

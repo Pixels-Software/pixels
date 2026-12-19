@@ -1,9 +1,11 @@
 import type {
+  ClientPartnerItem,
   FaqItem,
   FounderItem,
   PrincipleItem,
   ServiceItem,
   StatMetric,
+  WhyPixelsPillar,
 } from "@/types";
 
 // Compact monochrome architectural blur placeholder (16x9 neutral concrete gradient)
@@ -42,6 +44,73 @@ export const STATS_METRICS: readonly StatMetric[] = [
     suffix: "h",
     label: "FAST REPLY TIME",
     sublabel: "SAME-DAY PROJECT RESPONSE",
+  },
+];
+
+export const CLIENT_PARTNERS: readonly ClientPartnerItem[] = [
+  {
+    id: "partner-dinamo",
+    code: "PARTNER 01 // ACTIVE PARTNERSHIP",
+    name: "DINAMO",
+    sector: "MOBILITY & DIGITAL ECOSYSTEM",
+    logoSrc: "/images/clients/dinamo-logo.png",
+    logoAlt: "DINAMO official logo",
+    logoWidth: 164,
+    logoHeight: 46,
+    headline: "ENGINEERING A FAST, RELIABLE MOBILITY PLATFORM FROM THE GROUND UP.",
+    story:
+      "DINAMO trusted PIXELS as their dedicated technology partner to architect and launch their intercity mobility and airport transfer platform — built with direct collaboration, weekly live iterations, and ongoing technical support.",
+    deliverables: [
+      "INTERCITY BOOKING PLATFORM",
+      "ROUTE & PRICING ENGINE",
+      "ONGOING TECH PARTNERSHIP",
+    ],
+    websiteUrl: "https://dinamo-app.com/",
+    testimonial: {
+      quote:
+        "الشغل طلع نضيف وزي ما اتفقنا من البداية. اللي فرق معانا بجد إننا كنا بنشوف كل حاجة أول بأول كل أسبوع، ومفيش لف ودوران. ناس فاهمة شغلها وتقدر تعتمد عليها.",
+      author: "Ahmed Abdelazeem",
+      role: "Co-Founder, DINAMO",
+    },
+  },
+];
+
+export const WHY_PIXELS_PILLARS: readonly WhyPixelsPillar[] = [
+  {
+    id: "why-business-first",
+    index: "01",
+    tag: "CLARITY BEFORE CODE",
+    title: "WE QUESTION THE 'WHY' BEFORE WRITING A SINGLE LINE.",
+    summary:
+      "Most agencies blindly build whatever is on a checklist. We challenge assumptions, cut features that waste your budget, and focus strictly on what earns your customers' trust.",
+    contrastNote: "PARTNER THINKING // NOT ORDER-TAKERS",
+  },
+  {
+    id: "why-zero-handoffs",
+    index: "02",
+    tag: "DIRECT ACCOUNTABILITY",
+    title: "THE PEOPLE YOU TRUST ARE THE ONES WHO BUILD.",
+    summary:
+      "No smooth-talking sales reps handing your project off to anonymous freelancers. You collaborate directly with the designers and engineers crafting your product every single day.",
+    contrastNote: "100% IN-HOUSE // ZERO MIDDLEMEN",
+  },
+  {
+    id: "why-radical-transparency",
+    index: "03",
+    tag: "RADICAL TRANSPARENCY",
+    title: "WEEKLY LIVE PREVIEWS. HONEST TIMELINES. NO SURPRISES.",
+    summary:
+      "You never wait in the dark for a big reveal. Every week you click through real, working progress, clear milestone payments, and full 100% ownership of your code and accounts.",
+    contrastNote: "FULL IP OWNERSHIP // ZERO LOCK-IN",
+  },
+  {
+    id: "why-beyond-launch",
+    index: "04",
+    tag: "LONG-TERM RELATIONSHIP",
+    title: "CODE ENDS AT LAUNCH. REAL PARTNERSHIPS DON'T.",
+    summary:
+      "Most studios disappear the moment the final invoice clears. At PIXELS, launch day is day one — we stay in your corner to support, refine, and scale as your business grows.",
+    contrastNote: "BUILT FOR YEARS // NOT ONE-OFF GIGS",
   },
 ];
 

@@ -117,13 +117,16 @@ function ContactDrawerContent(): JSX.Element {
             className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
             aria-hidden="true"
           >
-            <label htmlFor="contact-website-hp">Company Website URL</label>
+            <label htmlFor="contact-pxl-check">Leave this field empty</label>
             <input
-              id="contact-website-hp"
-              name="websiteHoneypot"
+              id="contact-pxl-check"
+              name="pxl_hp_check"
               type="text"
               tabIndex={-1}
-              autoComplete="off"
+              autoComplete="new-password"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-form-type="other"
               value={formValues.websiteHoneypot ?? ""}
               onChange={(e) => updateField("websiteHoneypot", e.target.value)}
             />

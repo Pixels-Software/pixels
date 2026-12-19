@@ -61,6 +61,12 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
       { label: "TOUCH LATENCY", value: "< 16ms" },
       { label: "BOOKING SPEED", value: "3-STEP" },
     ],
+    testimonial: {
+      quote:
+        "الشغل طلع نضيف وزي ما اتفقنا من البداية. اللي فرق معانا بجد إننا كنا بنشوف كل حاجة أول بأول كل أسبوع، ومفيش لف ودوران. ناس فاهمة شغلها وتقدر تعتمد عليها.",
+      author: "Ahmed Abdelazeem",
+      role: "Co-Founder, DINAMO",
+    },
     imageSrc: "/images/Projects/project-05.webp",
     imageAlt: "Dinamo smart travel and intercity transport booking application interface",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
