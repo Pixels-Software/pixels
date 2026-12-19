@@ -1,6 +1,5 @@
 import {
   FAQ_LIST,
-  FOUNDERS_LIST,
   SERVICES_LIST,
 } from "@/features/home/data/studioData";
 import { FEATURED_PROJECTS } from "@/features/projects/data/projectsData";
@@ -8,7 +7,7 @@ import { SITE_CONFIG } from "@/utils/seo";
 
 /**
  * Server-only JSON-LD builder (kept out of seo.ts so client components that import
- * SITE_CONFIG never pull the founders / FAQ / projects datasets into their bundle).
+ * SITE_CONFIG never pull the FAQ / projects datasets into their bundle).
  */
 
 const ORG_ID = `${SITE_CONFIG.url}/#organization`;
@@ -33,7 +32,7 @@ function toSentenceCase(value: string): string {
 }
 
 export function buildStructuredDataJson(): string {
-  const personId = (id: string): string => `${SITE_CONFIG.url}/#${id}`;
+  const sameAs = SITE_CONFIG.instagramUrl ? [SITE_CONFIG.instagramUrl] : undefined;
 
   const payload = {
     "@context": "https://schema.org",
@@ -44,6 +43,7 @@ export function buildStructuredDataJson(): string {
         name: SITE_CONFIG.legalName,
         alternateName: SITE_CONFIG.name,
         url: SITE_CONFIG.url,
+        ...(sameAs ? { sameAs } : {}),
         logo: {
           "@type": "ImageObject",
           url: toAbsolute("/icon-512.png"),
@@ -65,15 +65,13 @@ export function buildStructuredDataJson(): string {
           "Web development",
           "Mobile app development",
           "E-commerce development",
+          "SaaS platforms",
           "UI/UX design",
           "Brand identity design",
           "Next.js",
           "React",
           "Software architecture",
         ],
-        founder: FOUNDERS_LIST.map((founder) => ({
-          "@id": personId(founder.id),
-        })),
         contactPoint: SITE_CONFIG.phones.map((telephone) => ({
           "@type": "ContactPoint",
           telephone,
@@ -96,16 +94,6 @@ export function buildStructuredDataJson(): string {
           })),
         },
       },
-      ...FOUNDERS_LIST.map((founder) => ({
-        "@type": "Person",
-        "@id": personId(founder.id),
-        name: toTitleCase(founder.name),
-        jobTitle: toTitleCase(founder.role),
-        description: founder.bio,
-        telephone: founder.phone,
-        worksFor: { "@id": ORG_ID },
-        ...(founder.githubUrl ? { sameAs: [founder.githubUrl] } : {}),
-      })),
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
@@ -123,6 +111,7 @@ export function buildStructuredDataJson(): string {
         description: SITE_CONFIG.description,
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": ORG_ID },
+        mainEntity: { "@id": ORG_ID },
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: toAbsolute("/og-image.png"),

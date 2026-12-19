@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
+import { FEATURED_PROJECTS } from "@/features/projects/data/projectsData";
 import { SITE_CONFIG } from "@/utils/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const projectImages = FEATURED_PROJECTS.map(
+    (project) => `${SITE_CONFIG.url}${project.imageSrc}`,
+  );
 
   return [
     {
@@ -13,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         `${SITE_CONFIG.url}/og-image.png`,
         `${SITE_CONFIG.url}/images/hero-pixels.jpg`,
+        ...projectImages,
       ],
     },
     {

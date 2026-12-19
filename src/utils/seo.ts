@@ -19,10 +19,11 @@ export const SITE_CONFIG = {
   legalName: "PIXELS TECH Digital Engineering & Technology Studio",
   tagline: "BUILDING WITH PRECISION. DELIVERING WITH CONFIDENCE.",
   description:
-    "PIXELS TECH is a digital software and technology house building custom websites, web & mobile apps, e-commerce platforms, UI/UX design and brand identities for businesses.",
+    "PIXELS TECH is an in-house software studio in Egypt & MENA building fast custom websites, mobile apps, e-commerce platforms, UI/UX design, and brand identities.",
   url: resolveSiteUrl(),
   email: "PIXLES.INQUIRY@GMAIL.COM",
   phones: ["+201017244898", "+201011654789"] as const,
+  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() || undefined,
   locale: "en_US",
   themeColor: "#52773b",
   canvasColor: "#F4F4F2",
@@ -78,6 +79,9 @@ export function buildRootMetadata(): Metadata {
       languages: {
         "en-US": "/",
         "x-default": "/",
+      },
+      types: {
+        "text/plain": `${SITE_CONFIG.url}/llms.txt`,
       },
     },
     icons: {
