@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import type { JSX, ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { PixelPreloader } from "@/components/layout/PixelPreloader";
 import { QuickCommsDock } from "@/components/layout/QuickCommsDock";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
           <QuickCommsDock />
           <SplitFooter />
         </AppProviders>
+        <Analytics />
       </body>
     </html>
   );
