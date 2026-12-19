@@ -70,6 +70,7 @@ ${projectLines}
 - **Primary Email:** [${SITE_CONFIG.email}](mailto:${SITE_CONFIG.email})
 - **Phone / WhatsApp 1:** [${SITE_CONFIG.phones[0]}](tel:${SITE_CONFIG.phones[0]})
 - **Phone / WhatsApp 2:** [${SITE_CONFIG.phones[1]}](tel:${SITE_CONFIG.phones[1]})
+- **Instagram:** [@pixels.tech](${SITE_CONFIG.instagramUrl})
 - **Languages:** English, Arabic
 
 ## Frequently Asked Questions

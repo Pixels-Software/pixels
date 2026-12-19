@@ -70,9 +70,17 @@ export function SplitFooter(): JSX.Element {
               </a>
               <a
                 href={formatPhoneHref(SITE_CONFIG.phones[0])}
-                className="focus-white text-[#FFFFFF] hover:underline"
+                className="focus-white block w-fit text-[#FFFFFF] hover:underline"
               >
                 {SITE_CONFIG.phones[0]}
+              </a>
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-white block w-fit text-[#FFFFFF] hover:underline"
+              >
+                INSTAGRAM // @PIXELS.TECH
               </a>
             </div>
           </div>
@@ -232,7 +240,7 @@ export function SplitFooter(): JSX.Element {
                 X
               </a> */}
               <a
-                href="https://www.instagram.com/pixels.tech?cnvx=MWN4dXJheWwweGhoMg%3D%3D&utm_source=qr"
+                href="https://www.instagram.com/pixels.tech"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="PIXELS on Instagram"

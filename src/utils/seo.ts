@@ -23,7 +23,9 @@ export const SITE_CONFIG = {
   url: resolveSiteUrl(),
   email: "PIXLES.INQUIRY@GMAIL.COM",
   phones: ["+201017244898", "+201011654789"] as const,
-  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() || undefined,
+  instagramUrl:
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() ||
+    "https://www.instagram.com/pixels.tech",
   locale: "en_US",
   themeColor: "#52773b",
   canvasColor: "#F4F4F2",
