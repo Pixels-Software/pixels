@@ -205,12 +205,12 @@ export function FaqSection(): JSX.Element {
                     href={STUDIO_DIRECT_CHANNELS.discoveryCallUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Book a 15-minute discovery call"
+                    aria-label="Book a discovery call"
                     className="flex-none md:flex-1"
                     icon={<Calendar className="h-4 w-4" aria-hidden="true" />}
                     iconPosition="right"
                   >
-                    BOOK 15-MIN CALL
+                    BOOK A CALL
                   </Button>
                 </div>
               </div>

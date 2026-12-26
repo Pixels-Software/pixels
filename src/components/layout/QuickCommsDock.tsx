@@ -68,7 +68,7 @@ export function QuickCommsDock(): JSX.Element | null {
 
             <p className="mt-3 font-mono text-[11px] leading-relaxed text-[#C8C8C8]">
               Connect directly with PIXELS co-founders on WhatsApp or schedule a
-              15-minute discovery call.
+              discovery call.
             </p>
 
             <div className="mt-4 flex flex-col gap-2">
@@ -99,7 +99,7 @@ export function QuickCommsDock(): JSX.Element | null {
                 icon={<Calendar className="h-3.5 w-3.5" aria-hidden="true" />}
                 iconPosition="right"
               >
-                BOOK 15-MIN DISCOVERY CALL
+                BOOK DISCOVERY CALL
               </Button>
 
               <Button

@@ -163,7 +163,7 @@ export default function OpenGraphImage(): ImageResponse {
                   color: "#FFFFFF",
                 }}
               >
-                3+ BUILDS
+                7+ PROJECTS
               </span>
               <span
                 style={{
@@ -172,7 +172,7 @@ export default function OpenGraphImage(): ImageResponse {
                   color: "#FFFFFF",
                 }}
               >
-                16+ YEARS • 98% PRECISION
+                3+ YEARS • 100% IN-HOUSE
               </span>
             </div>
 

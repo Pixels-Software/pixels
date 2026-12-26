@@ -57,7 +57,8 @@ export const CLIENT_PARTNERS: readonly ClientPartnerItem[] = [
     logoAlt: "DINAMO official logo",
     logoWidth: 164,
     logoHeight: 46,
-    headline: "ENGINEERING A FAST, RELIABLE MOBILITY PLATFORM FROM THE GROUND UP.",
+    headline:
+      "ENGINEERING A FAST, RELIABLE MOBILITY PLATFORM FROM THE GROUND UP.",
     story:
       "DINAMO trusted PIXELS as their dedicated technology partner to architect and launch their intercity mobility and airport transfer platform — built with direct collaboration, weekly live iterations, and ongoing technical support.",
     deliverables: [
@@ -267,7 +268,9 @@ export const STUDIO_DIRECT_CHANNELS = {
   whatsappSecondaryUrl:
     "https://wa.me/201017244898?text=Hello%20PIXELS%2C%20I%20would%20like%20to%20discuss%20a%20new%20project.",
   discoveryCallUrl:
-    "https://wa.me/201011654789?text=Hello%20PIXELS%2C%20I%20would%20like%20to%20schedule%20a%2015-minute%20call%20for%20our%20project.",
+    process.env.NEXT_PUBLIC_CAL_URL?.trim() ||
+    process.env.CAL_URL?.trim() ||
+    "https://cal.com/pixels-tech",
 } as const;
 
 export const FOUNDERS_LIST: readonly FounderItem[] = [
@@ -350,14 +353,14 @@ export const FAQ_LIST: readonly FaqItem[] = [
     code: "SUPPORT // AFTER LAUNCH",
     question: "DO YOU OFFER SUPPORT AND UPDATES AFTER LAUNCH?",
     answer:
-      "Yes. Every project comes with 30 days of free support after launch to fix any issues and help your team get comfortable. After that, you can also choose a monthly plan whenever you want new features.",
-    deliverablesTag: "30 DAYS FREE SUPPORT INCLUDED",
+      "Yes. Standard business websites come with 30 days of free post-launch support, while larger e-commerce stores, dashboards, and custom platforms include 90 days of free support. After that, you can choose one of our monthly maintenance plans whenever you want ongoing updates.",
+    deliverablesTag: "30–90 DAYS FREE SUPPORT INCLUDED",
     slaHighlight: "FAST TEAM SUPPORT",
-    leftHeadline: "30 DAYS FREE SUPPORT AFTER YOU GO LIVE.",
+    leftHeadline: "30 TO 90 DAYS FREE SUPPORT AFTER YOU GO LIVE.",
     leftSummary:
       "Launching is only day one. Our team stays available to help with updates, fixes, and growing your product whenever you need.",
     leftMetrics: [
-      { label: "FREE SUPPORT", value: "30 DAYS" },
+      { label: "FREE SUPPORT", value: "30–90 DAYS" },
       { label: "REPLY TIME", value: "< 2 HOURS" },
     ],
   },

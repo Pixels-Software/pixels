@@ -91,7 +91,7 @@ function ContactDrawerContent(): JSX.Element {
               icon={<Calendar className="h-3.5 w-3.5" aria-hidden="true" />}
               iconPosition="right"
             >
-              BOOK 15-MIN CALL
+              BOOK A CALL
             </Button>
           </div>
         </div>
