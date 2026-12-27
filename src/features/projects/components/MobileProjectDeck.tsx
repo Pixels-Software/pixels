@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Fragment, useEffect, useRef, type JSX } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ensureGsapRegistered, ScrollTrigger } from "@/lib/gsap-registry";
 import { cn } from "@/utils/cn";
@@ -183,7 +183,7 @@ export function MobileProjectDeck({
                         src={project.imageSrc}
                         alt={project.imageAlt}
                         fill
-                        sizes="100vw"
+                        sizes="(max-width: 639px) calc(100vw - 36px), calc(100vw - 68px)"
                         priority={idx < 2}
                         placeholder="blur"
                         blurDataURL={project.blurDataURL}
@@ -232,30 +232,42 @@ export function MobileProjectDeck({
                     </p>
 
                     <div className="mt-3 flex items-center gap-2">
-                      <Link
+                      <Button
                         href={`/work/${project.id}`}
-                        className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 bg-[#141614] px-3.5 font-mono text-[11px] font-bold tracking-[0.13em] text-[#FFFFFF] uppercase transition-colors hover:bg-terracotta"
-                      >
-                        OPEN CASE STUDY
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5"
-                          aria-hidden="true"
-                        />
-                      </Link>
-
-                      {project.demoUrl ? (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 border border-[#141614] bg-[#F4F4F2] px-3 font-mono text-[11px] font-bold tracking-[0.12em] text-[#141614] uppercase transition-colors hover:bg-[#141614] hover:text-[#FFFFFF]"
-                        >
-                          LIVE
-                          <ExternalLink
+                        variant="charcoal"
+                        size="sm"
+                        chamfer
+                        technicalCorners
+                        icon={
+                          <ArrowUpRight
                             className="h-3.5 w-3.5"
                             aria-hidden="true"
                           />
-                        </a>
+                        }
+                        iconPosition="right"
+                        className="flex-1"
+                      >
+                        OPEN CASE STUDY
+                      </Button>
+
+                      {project.demoUrl ? (
+                        <Button
+                          href={project.demoUrl}
+                          variant="canvas"
+                          size="sm"
+                          chamfer
+                          technicalCorners
+                          icon={
+                            <ExternalLink
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                          }
+                          iconPosition="right"
+                          className="shrink-0"
+                        >
+                          LIVE
+                        </Button>
                       ) : null}
                     </div>
                   </div>

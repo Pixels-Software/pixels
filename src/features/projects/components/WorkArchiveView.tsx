@@ -277,24 +277,32 @@ export function WorkArchiveView(): JSX.Element {
                     </div>
 
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#FFFFFF]/15 pt-5">
-                      <Link
+                      <Button
                         href={`/work/${activeProject.id}`}
-                        className="focus-white inline-flex items-center gap-2 bg-terracotta px-4 py-2.5 font-mono text-xs font-bold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#1C1C1C]"
+                        variant="terracotta"
+                        size="sm"
+                        chamfer
+                        technicalCorners
+                        icon={<ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                        iconPosition="right"
+                        className="focus-white"
                       >
                         READ CASE STUDY
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
+                      </Button>
 
                       {activeProject.demoUrl ? (
-                        <a
+                        <Button
                           href={activeProject.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="focus-white inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-[0.14em] text-[#C8C8C8] uppercase hover:text-[#FFFFFF]"
+                          variant="canvas"
+                          size="sm"
+                          chamfer
+                          technicalCorners
+                          icon={<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />}
+                          iconPosition="right"
+                          className="focus-white"
                         >
                           LIVE SITE
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
+                        </Button>
                       ) : null}
                     </div>
                   </ChamferedBox>
