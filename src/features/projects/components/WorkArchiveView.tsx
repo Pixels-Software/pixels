@@ -76,7 +76,10 @@ export function WorkArchiveView(): JSX.Element {
             aria-label="Filter projects by category"
             className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
           >
-            {PROJECT_CATEGORIES.map((category) => {
+            {PROJECT_CATEGORIES.filter((category) => {
+              if (category === "ALL") return true;
+              return FEATURED_PROJECTS.some((p) => p.category === category);
+            }).map((category) => {
               const isSelected = activeCategory === category;
               const count =
                 category === "ALL"

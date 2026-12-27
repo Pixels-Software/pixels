@@ -12,7 +12,7 @@ export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
 export const FEATURED_PROJECTS: readonly ProjectItem[] = [
   {
     id: "beehive-corporate-gifting-platform",
-    code: "PRJ // 04",
+    code: "PRJ // 01",
     title: "Beehive",
     category: "WEBSITE DEVELOPMENT",
     location: "REGIONAL // GCC",
@@ -40,7 +40,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "dinamo-travel-mobility-platform",
-    code: "PRJ // 01",
+    code: "PRJ // 02",
     title: "DINAMO",
     category: "WEBSITE DEVELOPMENT",
     location: "MOBILITY // MENA",
@@ -74,7 +74,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "almaabar-travels-cross-border-platform",
-    code: "PRJ // 02",
+    code: "PRJ // 03",
     title: "ALMAABAR TRAVELS",
     category: "WEBSITE DEVELOPMENT",
     location: "JORDAN // SYRIA",
@@ -102,7 +102,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "betr-studio-digital-experience",
-    code: "PRJ // 05",
+    code: "PRJ // 04",
     title: "BETR. STUDIO",
     category: "WEBSITE DEVELOPMENT",
     location: "GLOBAL // REMOTE",
@@ -130,7 +130,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "media-edge-group-portfolios",
-    code: "PRJ // 03",
+    code: "PRJ // 05",
     title: "MEDIA EDGE GROUP",
     category: "WEBSITE DEVELOPMENT",
     location: "STUDIO // CLIENT @ DINAMO",

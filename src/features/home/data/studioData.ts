@@ -252,9 +252,9 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     protocolSteps: [
       "Weekly live preview links so you see real progress",
       "Smooth launch on your domain with full ownership handed to you",
-      "Free 30-day post-launch support for peace of mind",
+      "30–90 days of free post-launch support based on project scope",
     ],
-    technicalNote: "ON-TIME LAUNCH // 30-DAY SUPPORT",
+    technicalNote: "ON-TIME LAUNCH // 30–90 DAY SUPPORT",
     imageSrc: "/images/principle-04.webp",
     imageAlt:
       "Minimalist aligned forms representing teamwork and launch readiness",
