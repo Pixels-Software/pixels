@@ -23,10 +23,10 @@ export default function WorkOpenGraphImage(): ImageResponse {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#1C1C1C",
+          backgroundColor: "#141614",
           color: "#FFFFFF",
           fontFamily: "sans-serif",
-          border: "2px solid #69984b",
+          border: "2px solid #52773B",
           padding: "44px 52px",
         }}
       >
@@ -43,18 +43,30 @@ export default function WorkOpenGraphImage(): ImageResponse {
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             <div
               style={{
-                width: "44px",
-                height: "44px",
-                backgroundColor: "#69984b",
-                color: "#FFFFFF",
+                width: "46px",
+                height: "46px",
+                backgroundColor: "#52773B",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "24px",
-                fontWeight: 900,
               }}
             >
-              P
+              <svg
+                width="28"
+                height="28"
+                viewBox="240 240 544 544"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polygon
+                  points="362.4,260.4 743.2,260.4 586.8,416.8 416.8,416.8 416.8,586.8 260.4,743.2 260.4,362.4"
+                  fill="#FFFFFF"
+                />
+                <polygon
+                  points="661.6,763.6 280.8,763.6 437.2,607.2 607.2,607.2 607.2,437.2 763.6,280.8 763.6,661.6"
+                  fill="#FFFFFF"
+                />
+              </svg>
             </div>
             <span
               style={{
@@ -73,7 +85,7 @@ export default function WorkOpenGraphImage(): ImageResponse {
               fontSize: "15px",
               fontWeight: 800,
               letterSpacing: "0.16em",
-              backgroundColor: "#69984b",
+              backgroundColor: "#52773B",
               color: "#FFFFFF",
               padding: "8px 18px",
             }}
@@ -97,7 +109,7 @@ export default function WorkOpenGraphImage(): ImageResponse {
               fontSize: "16px",
               fontWeight: 700,
               letterSpacing: "0.22em",
-              color: "#69984b",
+              color: "#69984B",
             }}
           >
             SELECTED PLATFORMS · SAAS · UI/UX · BRANDING
@@ -135,7 +147,7 @@ export default function WorkOpenGraphImage(): ImageResponse {
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                backgroundColor: "#262626",
+                backgroundColor: "#1E211E",
                 border: "1px solid rgba(255,255,255,0.16)",
                 padding: "16px 18px",
               }}
@@ -145,7 +157,7 @@ export default function WorkOpenGraphImage(): ImageResponse {
                   fontSize: "12px",
                   fontWeight: 700,
                   letterSpacing: "0.16em",
-                  color: "#69984b",
+                  color: "#69984B",
                 }}
               >
                 0{idx + 1} {"//"} {project.year}

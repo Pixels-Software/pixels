@@ -21,9 +21,9 @@ export default function AboutOpenGraphImage(): ImageResponse {
           flexDirection: "column",
           justifyContent: "space-between",
           backgroundColor: "#F4F4F2",
-          color: "#1C1C1C",
+          color: "#141614",
           fontFamily: "sans-serif",
-          border: "2px solid #1C1C1C",
+          border: "2px solid #141614",
           padding: "48px 54px",
         }}
       >
@@ -32,25 +32,37 @@ export default function AboutOpenGraphImage(): ImageResponse {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderBottom: "1px solid #1C1C1C",
+            borderBottom: "1.5px solid #141614",
             paddingBottom: "22px",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             <div
               style={{
-                width: "44px",
-                height: "44px",
-                backgroundColor: "#69984b",
-                color: "#FFFFFF",
+                width: "46px",
+                height: "46px",
+                backgroundColor: "#52773B",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "24px",
-                fontWeight: 900,
               }}
             >
-              P
+              <svg
+                width="30"
+                height="30"
+                viewBox="240 240 544 544"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polygon
+                  points="362.4,260.4 743.2,260.4 586.8,416.8 416.8,416.8 416.8,586.8 260.4,743.2 260.4,362.4"
+                  fill="#FFFFFF"
+                />
+                <polygon
+                  points="661.6,763.6 280.8,763.6 437.2,607.2 607.2,607.2 607.2,437.2 763.6,280.8 763.6,661.6"
+                  fill="#FFFFFF"
+                />
+              </svg>
             </div>
             <span
               style={{
@@ -68,7 +80,7 @@ export default function AboutOpenGraphImage(): ImageResponse {
               fontSize: "14px",
               fontWeight: 800,
               letterSpacing: "0.16em",
-              backgroundColor: "#1C1C1C",
+              backgroundColor: "#52773B",
               color: "#FFFFFF",
               padding: "8px 16px",
             }}
@@ -89,7 +101,7 @@ export default function AboutOpenGraphImage(): ImageResponse {
               fontSize: "16px",
               fontWeight: 700,
               letterSpacing: "0.2em",
-              color: "#69984b",
+              color: "#52773B",
             }}
           >
             OUR PHILOSOPHY &amp; PARTNERSHIP MODEL
@@ -113,7 +125,7 @@ export default function AboutOpenGraphImage(): ImageResponse {
           style={{
             display: "flex",
             gap: "16px",
-            borderTop: "1px solid #1C1C1C",
+            borderTop: "1.5px solid #141614",
             paddingTop: "22px",
             fontSize: "15px",
             fontWeight: 700,

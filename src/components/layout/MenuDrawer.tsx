@@ -114,7 +114,7 @@ export default function MenuDrawer(): JSX.Element {
             <div className="flex items-center gap-2.5 sm:gap-3.5">
               <PixelsMonogram
                 variant="terracotta"
-                className="h-7 w-6 sm:h-8 sm:w-7"
+                className="h-7 w-7 sm:h-8 sm:w-8"
               />
               <span className="font-display text-base font-bold tracking-[0.2em] text-[#FFFFFF] uppercase sm:text-xl sm:tracking-[0.22em]">
                 PIXELS

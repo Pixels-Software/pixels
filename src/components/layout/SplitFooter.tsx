@@ -91,7 +91,7 @@ export function SplitFooter(): JSX.Element {
           <div className="mt-10 pt-4 sm:mt-16 lg:mt-24">
             <PixelsMonogram
               variant="white"
-              className="h-28 w-24 sm:h-40 sm:w-34 lg:h-48 lg:w-40 2xl:h-56 2xl:w-48"
+              className="h-28 w-28 sm:h-36 sm:w-36 lg:h-44 lg:w-44 2xl:h-52 2xl:w-52"
               aria-label="PIXELS Geometric Monogram"
             />
           </div>

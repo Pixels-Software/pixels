@@ -108,8 +108,8 @@ export function Header(): JSX.Element {
             className={cn(
               "transition-all duration-250",
               isCompactHeader
-                ? "h-9 w-8 sm:h-10 sm:w-9 2xl:h-11 2xl:w-10"
-                : "h-11 w-9 sm:h-14 sm:w-12 md:h-20 md:w-[70px] lg:h-28 lg:w-24 xl:h-36 xl:w-[122px] 2xl:h-40 2xl:w-[136px]"
+                ? "h-9 w-9 sm:h-10 sm:w-10 2xl:h-11 2xl:w-11"
+                : "h-11 w-11 sm:h-14 sm:w-14 md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-32 xl:w-32 2xl:h-36 2xl:w-36"
             )}
           />
         </Link>

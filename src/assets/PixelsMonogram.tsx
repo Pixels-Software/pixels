@@ -9,12 +9,12 @@ const FILL_MAP: Readonly<
 > = {
   terracotta: "#52773b",
   white: "#FFFFFF",
-  charcoal: "#1C1C1C",
+  charcoal: "#141614",
 };
 
 /**
- * Bold geometric 45-degree chamfered "P" monogram matching PIXELS brand spec.
- * Uses an evenodd compound path so the inner counter stays genuinely transparent.
+ * PIXELS interlocking chamfered offset geometric monogram
+ * sourced from /public/pixels-logo_01_offset.svg.
  */
 export function PixelsMonogram({
   variant = "terracotta",
@@ -25,17 +25,19 @@ export function PixelsMonogram({
 
   return (
     <svg
-      viewBox="0 0 88 104"
+      viewBox="240 240 544 544"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden={props["aria-label"] ? undefined : true}
       {...props}
     >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M0 0H62L88 26V54L62 80H26V104H0V0ZM26 23V57H51L62 46V34L51 23H26Z"
+      <polygon
+        points="362.4,260.4 743.2,260.4 586.8,416.8 416.8,416.8 416.8,586.8 260.4,743.2 260.4,362.4"
+        fill={fill}
+      />
+      <polygon
+        points="661.6,763.6 280.8,763.6 437.2,607.2 607.2,607.2 607.2,437.2 763.6,280.8 763.6,661.6"
         fill={fill}
       />
     </svg>
