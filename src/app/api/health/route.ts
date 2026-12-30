@@ -3,18 +3,8 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 export async function GET(): Promise<NextResponse> {
-  const uptimeSeconds = process.uptime();
-
   return NextResponse.json(
-    {
-      status: "healthy",
-      timestamp: new Date().toISOString(),
-      uptime: Math.floor(uptimeSeconds),
-      version: "1.0.0",
-      system: {
-        environment: process.env.NODE_ENV ?? "development",
-      },
-    },
+    { status: "ok" },
     {
       status: 200,
       headers: {

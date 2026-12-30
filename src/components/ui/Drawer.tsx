@@ -76,7 +76,7 @@ export function Drawer({
       window.clearTimeout(focusTimer);
       document.removeEventListener("keydown", handleKeyDown);
       releaseLenis();
-      previousFocusRef.current?.focus();
+      previousFocusRef.current?.focus({ preventScroll: true });
     };
   }, [isOpen, onClose]);
 

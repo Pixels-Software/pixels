@@ -59,14 +59,6 @@ export function SmoothScrollProvider({
     gsapInstance.ticker.add(updateTicker);
     gsapInstance.ticker.lagSmoothing(500, 33);
 
-    // Smoothly scroll to initial URL hash if navigated from a subpage (e.g. /privacy-policy -> /#services)
-    if (window.location.hash) {
-      const targetHash = window.location.hash;
-      window.setTimeout(() => {
-        smoothScrollToHash(targetHash);
-      }, 80);
-    }
-
     return () => {
       gsapInstance.ticker.remove(updateTicker);
       lenis.destroy();

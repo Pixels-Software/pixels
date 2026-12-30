@@ -478,14 +478,29 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       </span>
     );
 
-    // Render as <a> if href is provided
+    // Render as <a> if href is provided (with strict URI scheme guard)
     if (href) {
-      const isExternal = href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:");
+      const trimmedHref = href.trim();
+      const lowerHref = trimmedHref.toLowerCase();
+      const isUnsafeScheme =
+        lowerHref.startsWith("javascript:") ||
+        lowerHref.startsWith("data:") ||
+        lowerHref.startsWith("vbscript:");
+      const safeHref = isUnsafeScheme ? "#" : trimmedHref;
+
+      const isExternal =
+        !isUnsafeScheme &&
+        (safeHref.startsWith("http://") ||
+          safeHref.startsWith("https://") ||
+          safeHref.startsWith("//") ||
+          safeHref.startsWith("mailto:") ||
+          safeHref.startsWith("tel:"));
+
       if (isExternal) {
         return (
           <a
             ref={setRefs as unknown as (node: HTMLAnchorElement | null) => void}
-            href={href}
+            href={safeHref}
             target={target ?? "_blank"}
             rel={rel ?? "noopener noreferrer"}
             style={mergedStyle}
@@ -503,7 +518,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       return (
         <Link
           ref={setRefs as unknown as (node: HTMLAnchorElement | null) => void}
-          href={href}
+          href={safeHref}
+          onClick={
+            isUnsafeScheme
+              ? (e: MouseEvent<HTMLAnchorElement>): void => e.preventDefault()
+              : undefined
+          }
           style={mergedStyle}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}

@@ -150,12 +150,16 @@ export function smoothScrollToHash(hashSelector: string, offset = 0): void {
     }
   };
 
-  // If an overlay just closed on this tick, wait two animation frames for lock cleanup
-  if (activeOverlayLocks > 0) {
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(performScroll);
-    });
-  } else {
+  // If an overlay is closing on this tick, wait until all overlay scroll locks release (up to 8 frames)
+  const waitUntilUnlocked = (framesRemaining: number): void => {
+    if (activeOverlayLocks > 0 && framesRemaining > 0) {
+      window.requestAnimationFrame(() =>
+        waitUntilUnlocked(framesRemaining - 1)
+      );
+      return;
+    }
     performScroll();
-  }
+  };
+
+  waitUntilUnlocked(8);
 }

@@ -28,19 +28,7 @@ export default function GlobalError({
 
   useEffect(() => {
     console.error("[PIXELS Global Layout Boundary]", error);
-    try {
-      fetch("/api/alerts/webhook", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: "Client-Side Global Error Crash",
-          severity: "CRITICAL",
-          message: String(error instanceof Error ? error.message : error),
-          context: { digest, url: window.location.href },
-        }),
-      }).catch(() => {});
-    } catch {}
-  }, [error, digest]);
+  }, [error]);
 
   return (
     <html lang="en">
@@ -75,7 +63,7 @@ export default function GlobalError({
             style={{
               display: "inline-block",
               backgroundColor: "#69984b",
-              color: "#1C1C1C",
+              color: "#FFFFFF",
               padding: "6px 12px",
               fontSize: "11px",
               fontWeight: 700,
@@ -120,7 +108,7 @@ export default function GlobalError({
               height: "48px",
               padding: "0 28px",
               backgroundColor: "#69984b",
-              color: "#1C1C1C",
+              color: "#FFFFFF",
               border: "none",
               cursor: "pointer",
               fontSize: "12px",

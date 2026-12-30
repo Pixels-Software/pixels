@@ -8,6 +8,10 @@ export function formatPhoneHref(phone: string): string {
 }
 
 export function generateReferenceCode(prefix = "PXL"): string {
-  const randomSegment = Math.floor(100000 + Math.random() * 900000);
-  return `${prefix}-${randomSegment}`;
+  const bytes = new Uint8Array(4);
+  globalThis.crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0"))
+    .join("")
+    .toUpperCase();
+  return `${prefix}-${hex}`;
 }

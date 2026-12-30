@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { contactFormSchema } from "@/lib/security";
@@ -53,6 +53,7 @@ export function useContactForm(): UseContactFormResult {
   );
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrorMap>({});
   const [lastReference, setLastReference] = useState<string | null>(null);
+  const submittingRef = useRef<boolean>(false);
 
   const mutation = useMutation({
     mutationFn: submitContactInquiry,
@@ -79,6 +80,9 @@ export function useContactForm(): UseContactFormResult {
         description: error.message,
       });
     },
+    onSettled: () => {
+      submittingRef.current = false;
+    },
   });
 
   const updateField = <K extends keyof EditableContactFields>(
@@ -100,6 +104,9 @@ export function useContactForm(): UseContactFormResult {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
+    if (mutation.isPending || submittingRef.current) {
+      return;
+    }
     setLastReference(null);
 
     const validation = contactFormSchema.safeParse({
@@ -129,6 +136,7 @@ export function useContactForm(): UseContactFormResult {
     }
 
     setFieldErrors({});
+    submittingRef.current = true;
     mutation.mutate(validation.data);
   };
 

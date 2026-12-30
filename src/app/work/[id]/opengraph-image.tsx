@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { FEATURED_PROJECTS } from "@/features/projects/data/projectsData";
 
 export const runtime = "nodejs";
+export const dynamicParams = false;
 
 export const alt = "PIXELS TECH — Case Study";
 
@@ -15,31 +16,40 @@ export const size = {
 
 export const contentType = "image/png";
 
+export function generateStaticParams(): Array<{ id: string }> {
+  return FEATURED_PROJECTS.map((project) => ({ id: project.id }));
+}
+
 export interface WorkOgImageProps {
   readonly params: Promise<{ id: string }>;
 }
 
 export default async function WorkDetailOpenGraphImage({
   params,
-}: WorkOgImageProps): Promise<ImageResponse> {
+}: WorkOgImageProps): Promise<Response> {
   const { id } = await params;
   const project = FEATURED_PROJECTS.find((item) => item.id === id);
 
+  if (!project) {
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "Cache-Control": "public, max-age=60" },
+    });
+  }
+
   let projectDataUri: string | null = null;
 
-  if (project) {
-    try {
-      const relativePath = project.imageSrc.replace(/^\/+/, "");
-      const filePath = path.join(process.cwd(), "public", relativePath);
-      const rawBuffer = await fs.readFile(filePath);
-      const pngBuffer = await sharp(rawBuffer)
-        .resize(1200, 520, { fit: "cover", position: "center" })
-        .png({ quality: 90 })
-        .toBuffer();
-      projectDataUri = `data:image/png;base64,${pngBuffer.toString("base64")}`;
-    } catch {
-      projectDataUri = null;
-    }
+  try {
+    const relativePath = project.imageSrc.replace(/^\/+/, "");
+    const filePath = path.join(process.cwd(), "public", relativePath);
+    const rawBuffer = await fs.readFile(filePath);
+    const pngBuffer = await sharp(rawBuffer)
+      .resize(1200, 520, { fit: "cover", position: "center" })
+      .png({ quality: 90 })
+      .toBuffer();
+    projectDataUri = `data:image/png;base64,${pngBuffer.toString("base64")}`;
+  } catch {
+    projectDataUri = null;
   }
 
   return new ImageResponse(

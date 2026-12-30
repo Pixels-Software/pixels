@@ -10,6 +10,8 @@ export interface WorkDetailPageProps {
   readonly params: Promise<{ id: string }>;
 }
 
+export const dynamicParams = false;
+
 export function generateStaticParams(): Array<{ id: string }> {
   return FEATURED_PROJECTS.map((project) => ({ id: project.id }));
 }
