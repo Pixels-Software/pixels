@@ -17,7 +17,7 @@
 
 - **Typography:** `Chakra Petch` (uppercase display headings) + `JetBrains Mono` (technical coordinates, indices, and telemetry metadata) loaded via `next/font/google` with `display: "swap"`.
 - **Geometry:** Custom 45-degree CSS `clip-path` chamfers (`chamfer-tl`, `chamfer-tr`, `chamfer-br`, `chamfer-bl`, `chamfer-tl-br`, `chamfer-tr-bl`, `chamfer-all`) and 1px structural blueprint grids.
-- **Custom Inline SVGs:** Zero icon-kit bloat for brand geometry—custom `PixelsMonogram` (`P` mark) and isometric `ServiceWireframe` schematics live in `src/assets/`.
+- **Custom Inline SVGs:** Zero icon-kit bloat for brand geometry—official 45°-chamfered interlocking offset `PixelsMonogram` (`public/pixels-logo_01_offset.svg`) and isometric `ServiceWireframe` schematics live in `src/assets/`.
 
 ---
 
@@ -47,20 +47,23 @@
 ```text
 pixels/
 ├── public/
-│   ├── images/                     # Monochrome brutalist architectural assets
+│   ├── images/                     # Studio photography, project previews & visual assets
+│   ├── pixels-logo_01_offset.svg   # Official 45°-chamfered interlocking offset mark
 │   ├── icon-192.png                # PWA icon (192x192)
 │   ├── icon-512.png                # PWA icon (512x512)
 │   ├── og-image.png                # Static Open Graph fallback card (1200x630)
-│   ├── llms.txt                    # AI Search & LLM crawler index
 │   └── manifest.webmanifest        # Web App Manifest
 ├── src/
 │   ├── app/                        # Routing, Metadata, Sitemap, Robots, Error Boundaries
+│   │   ├── about/                  # Studio overview & engineering philosophy (+ OG image)
 │   │   ├── api/
 │   │   │   ├── alerts/webhook/route.ts # Constant-time secret-verified incident/Vercel webhook
 │   │   │   ├── contact/route.ts    # Validated, sanitized & rate-limited POST endpoint
 │   │   │   └── health/route.ts     # Runtime health check endpoint
+│   │   ├── llms.txt/route.ts       # Dynamic AI Search & LLM crawler index
 │   │   ├── privacy-policy/page.tsx # Studio Privacy Policy route
 │   │   ├── terms/page.tsx          # Studio Terms of Service route
+│   │   ├── work/                   # Archive view + dynamic [id] case studies (+ OG images)
 │   │   ├── apple-icon.png          # Apple Touch Icon (180x180)
 │   │   ├── error.tsx               # Segment runtime error boundary (production-safe)
 │   │   ├── favicon.ico             # Multi-size PIXELS favicon (16/32/48)
@@ -117,22 +120,27 @@ Open `http://localhost:3000` in your browser.
 
 ### Environment Variables
 
-Create a `.env.local` file in the project root (and configure the same keys in Vercel Project Settings for Production):
+Create a `.env.local` file in the project root (see `.env.example`, and configure the same keys in Vercel Project Settings for Production):
 
 ```env
-# Canonical production URL (used in Open Graph, sitemap.xml, robots.txt, JSON-LD)
+# Canonical production URL (server-side & public)
+SITE_URL=https://pixelstechbeta.vercel.app
 NEXT_PUBLIC_SITE_URL=https://pixelstechbeta.vercel.app
 
-# Telegram Lead & Incident Notifications
+# Cal.com 15-min booking URL
+NEXT_PUBLIC_CAL_URL=https://cal.com/pixels-tech
+
+# Primary Contact Delivery (Resend)
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=onboarding@resend.dev
+CONTACT_TO_EMAIL=PIXLES.INQUIRY@GMAIL.COM
+
+# Secondary Telegram Lead & Incident Notifications
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
 
 # Shared secret for authenticating POST /api/alerts/webhook (x-alerts-secret header)
 ALERTS_WEBHOOK_SECRET=
-
-# Optional Search Engine Verification
-GOOGLE_SITE_VERIFICATION=
-NEXT_PUBLIC_BING_SITE_VERIFICATION=
 ```
 
 ### Production Verification & Build
@@ -152,14 +160,15 @@ npm run start
 
 ## 5. SEO, AI Readiness & API Endpoints
 
-- **`/`** — Studio overview, animated telemetry, services matrix, interactive execution principles, founders, FAQ, and URL-synced project archive.
-- **`/?category=WEBSITE+DEVELOPMENT|MOBILE+APPS|UI/UX+DESIGN|BRANDING+%26+IDENTITY`** — Deep-linkable sector filtering powered by `paramsync/next`.
+- **`/`** — Studio overview, animated telemetry, services matrix, interactive execution principles, founders, FAQ, and project showcase (`MobileProjectDeck` on mobile + interactive cards on desktop).
+- **`/about`** — Studio engineering philosophy, capabilities, and leadership.
+- **`/work`** & **`/work/[id]`** — Filterable project archive powered by `paramsync/next` and full dynamic case studies with per-project Open Graph cards.
 - **`/privacy-policy`** & **`/terms`** — Legal documentation views.
-- **`POST /api/contact`** — Protected inquiry dispatch endpoint with honeypot detection, XSS escaping, Zod validation, Telegram lead alerts (`5s` timeout), and sliding-window IP rate limiting (`5 req / 60s`).
+- **`POST /api/contact`** — Protected inquiry dispatch endpoint with honeypot detection, XSS escaping, Zod validation, Resend email + Telegram lead alerts, and sliding-window IP rate limiting (`5 req / 60s`).
 - **`POST /api/alerts/webhook`** — Incident & Vercel deployment webhook secured via `crypto.timingSafeEqual` (`x-alerts-secret`), `32KB` payload limit, and Zod validation.
 - **`GET /api/health`** — Non-cached runtime health check endpoint.
-- **`/llms.txt`** — Structured Markdown index for AI search engines (Gemini, ChatGPT, Perplexity, Claude).
-- **`/opengraph-image`**, **`/sitemap.xml`**, **`/robots.txt`** — Automated social cards and crawler discovery routes.
+- **`/llms.txt`** — Dynamic Markdown index for AI search engines (Gemini, ChatGPT, Perplexity, Claude).
+- **`/opengraph-image`**, **`/about/opengraph-image`**, **`/work/opengraph-image`**, **`/work/[id]/opengraph-image`**, **`/sitemap.xml`**, **`/robots.txt`** — Automated social cards and crawler discovery routes.
 
 ---
 
