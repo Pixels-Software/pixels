@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
+import { sanitizeExternalHttpsUrl } from "@/utils/formatters";
 
 function resolveSiteUrl(): string {
-  const envUrl = process.env.SITE_URL;
+  const envUrl = process.env.SITE_URL?.trim();
   if (envUrl) {
-    return envUrl.startsWith("http") ? envUrl : `https://${envUrl}`;
+    return sanitizeExternalHttpsUrl(envUrl, "https://pixelstechbeta.vercel.app").replace(/\/+$/, "");
   }
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+    return sanitizeExternalHttpsUrl(
+      `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`,
+      "https://pixelstechbeta.vercel.app"
+    ).replace(/\/+$/, "");
   }
   if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
+    return sanitizeExternalHttpsUrl(
+      `https://${process.env.VERCEL_URL}`,
+      "https://pixelstechbeta.vercel.app"
+    ).replace(/\/+$/, "");
   }
   return "https://pixelstechbeta.vercel.app";
 }
@@ -23,9 +30,10 @@ export const SITE_CONFIG = {
   url: resolveSiteUrl(),
   email: "PIXLES.INQUIRY@GMAIL.COM",
   phones: ["+201017244898", "+201011654789"] as const,
-  instagramUrl:
-    process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() ||
-    "https://www.instagram.com/pixels.tech",
+  instagramUrl: sanitizeExternalHttpsUrl(
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL,
+    "https://www.instagram.com/pixels.tech"
+  ),
   locale: "en_US",
   themeColor: "#52773b",
   canvasColor: "#F4F4F2",

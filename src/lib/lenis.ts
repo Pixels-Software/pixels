@@ -126,13 +126,25 @@ export function smoothScrollToHash(hashSelector: string, offset = 0): void {
       return;
     }
 
-    const targetElement = document.querySelector<HTMLElement>(cleanHash);
+    let rawTargetId = cleanHash.slice(1);
+    try {
+      rawTargetId = decodeURIComponent(rawTargetId);
+    } catch {
+      return;
+    }
+
+    if (!/^[A-Za-z][A-Za-z0-9_:-]{0,80}$/.test(rawTargetId)) {
+      return;
+    }
+
+    const targetElement = document.getElementById(rawTargetId);
     if (!targetElement) return;
 
+    const safeCanonicalHash = `#${rawTargetId}`;
     window.history.replaceState(
       window.history.state,
       "",
-      `${window.location.pathname}${window.location.search}${cleanHash}`
+      `${window.location.pathname}${window.location.search}${safeCanonicalHash}`
     );
 
     if (activeLenisInstance && !prefersReduced) {

@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { dispatchAlert } from "@/lib/alerts";
@@ -7,6 +7,7 @@ import {
   cleanMultiLineText,
   cleanSingleLineText,
   extractClientIp,
+  peekRateLimit,
   readBoundedJson,
 } from "@/lib/security";
 
@@ -15,6 +16,7 @@ export const dynamic = "force-dynamic";
 const MAX_WEBHOOK_BODY_BYTES = 32 * 1024;
 const MAX_WEBHOOK_JSON_DEPTH = 8;
 const SAFE_HOSTNAME_REGEX = /^[a-zA-Z0-9.-]{1,253}$/;
+const DUMMY_UNCONFIGURED_SECRET = randomBytes(32).toString("hex");
 
 const genericAlertSchema = z
   .object({
@@ -28,7 +30,17 @@ const genericAlertSchema = z
       .pipe(z.string().min(1).max(2000)),
     severity: z.enum(["CRITICAL", "HIGH", "WARNING", "INFO"]).optional(),
     context: z
-      .record(z.string().max(64), z.unknown())
+      .record(
+        z
+          .string()
+          .max(64)
+          .refine(
+            (k) =>
+              k !== "__proto__" && k !== "constructor" && k !== "prototype",
+            { message: "Reserved key is not permitted." }
+          ),
+        z.unknown()
+      )
       .refine((obj) => Object.keys(obj).length <= 20, {
         message: "Context cannot exceed 20 keys.",
       })
@@ -36,20 +48,54 @@ const genericAlertSchema = z
   })
   .strict();
 
-function isSecretMatch(provided: string | null, expected: string): boolean {
-  if (!provided) return false;
-  const providedDigest = createHash("sha256").update(provided, "utf8").digest();
-  const expectedDigest = createHash("sha256").update(expected, "utf8").digest();
-  return timingSafeEqual(providedDigest, expectedDigest);
+/**
+ * Constant-time secret verification that ALWAYS hashes & compares even when
+ * `expected` is unconfigured or `provided` is missing (eliminating timing oracles).
+ */
+function verifyWebhookSecretConstantTime(
+  provided: string | null,
+  expected: string | undefined
+): boolean {
+  const safeProvided = (provided ?? "").slice(0, 512);
+  const hasRealSecret = Boolean(expected && expected.length > 0);
+  const targetSecret = hasRealSecret ? expected! : DUMMY_UNCONFIGURED_SECRET;
+
+  const providedDigest = createHash("sha256")
+    .update(safeProvided, "utf8")
+    .digest();
+  const expectedDigest = createHash("sha256")
+    .update(targetSecret, "utf8")
+    .digest();
+
+  const digestsEqual = timingSafeEqual(providedDigest, expectedDigest);
+  return Boolean(hasRealSecret && provided !== null && digestsEqual);
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const clientIp = extractClientIp(request);
+  const authLockKey = `webhook-auth:${clientIp}`;
+
+  // 1. Pre-auth lockout enforcement: block locked-out IPs BEFORE testing secret guesses!
+  const activeLockout = peekRateLimit(authLockKey, 5, 60_000);
+  if (!activeLockout.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many failed authentication attempts" },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(activeLockout.retryAfterSeconds),
+          "Cache-Control": "no-store",
+        },
+      }
+    );
+  }
+
   const secret = process.env.ALERTS_WEBHOOK_SECRET?.trim();
   const authHeader = request.headers.get("x-alerts-secret");
 
-  if (!secret || !isSecretMatch(authHeader, secret)) {
-    const failRate = checkRateLimit(`webhook-auth:${clientIp}`, 5, 60_000);
+  // 2. Constant-time authentication check
+  if (!verifyWebhookSecretConstantTime(authHeader, secret)) {
+    const failRate = checkRateLimit(authLockKey, 5, 60_000);
     if (!failRate.allowed) {
       return NextResponse.json(
         { ok: false, error: "Too many failed authentication attempts" },

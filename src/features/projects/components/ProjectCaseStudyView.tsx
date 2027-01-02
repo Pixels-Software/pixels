@@ -8,6 +8,7 @@ import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { Button } from "@/components/ui/Button";
 import { useUiStore } from "@/store/useUiStore";
+import { sanitizeExternalHttpsUrl } from "@/utils/formatters";
 import type { ProjectItem } from "@/types";
 
 export interface ProjectCaseStudyViewProps {
@@ -67,7 +68,7 @@ export function ProjectCaseStudyView({
 
             {project.demoUrl ? (
               <a
-                href={project.demoUrl}
+                href={sanitizeExternalHttpsUrl(project.demoUrl, "#")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="focus-dark inline-flex w-fit shrink-0 items-center gap-2 bg-[#1C1C1C] px-5 py-3 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-terracotta"

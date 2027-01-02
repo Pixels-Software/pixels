@@ -127,20 +127,76 @@ export function isHoneypotTriggered(honeypotValue: string | undefined): boolean 
   return Boolean(honeypotValue && honeypotValue.trim().length > 0);
 }
 
+// Per-process CSPRNG 128-bit secret seed (isomorphic across Node 20+ & Edge/Browser)
+const RUNTIME_HASH_SEED: readonly [number, number, number, number] = (() => {
+  const buf = new Uint32Array(4);
+  globalThis.crypto.getRandomValues(buf);
+  return [
+    (buf[0] ?? 0x9e3779b9) | 1,
+    (buf[1] ?? 0x85ebca6b) | 1,
+    (buf[2] ?? 0xc2b2ae35) | 1,
+    (buf[3] ?? 0x27d4eb2f) | 1,
+  ] as const;
+})();
+
+function fmix32(h: number): number {
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
+/**
+ * CSPRNG-keyed 128-bit avalanche hash. Unpredictable to external attackers
+ * (defeats offline collision crafting) while remaining synchronous and isomorphic.
+ */
+export function computeKeyedFingerprint(input: string): string {
+  let h1 = RUNTIME_HASH_SEED[0] ^ input.length;
+  let h2 = RUNTIME_HASH_SEED[1] ^ (input.length * 0x9e3779b9);
+  let h3 = RUNTIME_HASH_SEED[2] ^ 0x6a09e667;
+  let h4 = RUNTIME_HASH_SEED[3] ^ 0xbb67ae85;
+
+  for (let i = 0; i < input.length; i++) {
+    const k = input.charCodeAt(i);
+    h1 = Math.imul(h1 ^ k, 0x85ebca6b);
+    h1 = ((h1 << 13) | (h1 >>> 19)) ^ h2;
+    h2 = Math.imul(h2 ^ (k + i), 0xc2b2ae35);
+    h2 = ((h2 << 15) | (h2 >>> 17)) ^ h3;
+    h3 = Math.imul(h3 ^ (k * 31), 0x27d4eb2f);
+    h3 = ((h3 << 17) | (h3 >>> 15)) ^ h4;
+    h4 = Math.imul(h4 ^ (k ^ (i << 3)), 0x165667b1);
+    h4 = ((h4 << 11) | (h4 >>> 21)) ^ h1;
+  }
+
+  const d1 = fmix32(h1 ^ h4).toString(16).padStart(8, "0");
+  const d2 = fmix32(h2 ^ h1).toString(16).padStart(8, "0");
+  const d3 = fmix32(h3 ^ h2).toString(16).padStart(8, "0");
+  const d4 = fmix32(h4 ^ h3).toString(16).padStart(8, "0");
+  return `${d1}${d2}${d3}${d4}`;
+}
+
+const VALID_IP_TOKEN_REGEX = /^[0-9a-fA-F:.]{3,64}$/;
+
+function normalizeIpCandidate(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!VALID_IP_TOKEN_REGEX.test(trimmed)) return null;
+  return trimmed.toLowerCase();
+}
+
 export function extractClientIp(request: NextRequest): string {
   const isVercelEdge = process.env.VERCEL === "1";
 
   if (isVercelEdge) {
-    const vercelForwarded = request.headers
-      .get("x-vercel-forwarded-for")
-      ?.split(",")[0]
-      ?.trim();
+    // Only trust headers strictly overwritten by Vercel's edge proxy (never spoofable x-vercel-ip)
+    const vercelForwarded = normalizeIpCandidate(
+      request.headers.get("x-vercel-forwarded-for")?.split(",")[0]
+    );
     if (vercelForwarded) return vercelForwarded;
 
-    const vercelIp = request.headers.get("x-vercel-ip")?.trim();
-    if (vercelIp) return vercelIp;
-
-    const realIp = request.headers.get("x-real-ip")?.trim();
+    const realIp = normalizeIpCandidate(request.headers.get("x-real-ip") ?? undefined);
     if (realIp) return realIp;
   } else if (process.env.TRUST_PROXY === "1") {
     const forwardedFor = request.headers.get("x-forwarded-for");
@@ -149,12 +205,20 @@ export function extractClientIp(request: NextRequest): string {
         .split(",")
         .map((p) => p.trim())
         .filter(Boolean);
-      const rightmostHop = parts[parts.length - 1];
+      const rightmostHop = normalizeIpCandidate(parts[parts.length - 1]);
       if (rightmostHop) return rightmostHop;
     }
 
-    const realIp = request.headers.get("x-real-ip")?.trim();
+    const realIp = normalizeIpCandidate(request.headers.get("x-real-ip") ?? undefined);
     if (realIp) return realIp;
+  }
+
+  // Off-Vercel without proxy: partition fallback bucket by client UA/Accept-Language digest
+  // so a single visitor cannot trigger a global 127.0.0.1 lockout for all users.
+  const ua = (request.headers.get("user-agent") ?? "").slice(0, 160);
+  const lang = (request.headers.get("accept-language") ?? "").slice(0, 64);
+  if (ua || lang) {
+    return `fallback-${computeKeyedFingerprint(`${ua}|${lang}`).slice(0, 16)}`;
   }
 
   return "127.0.0.1";
@@ -182,7 +246,6 @@ function buildTrustedHostsSet(request: NextRequest): Set<string> {
   }
 
   if (process.env.VERCEL === "1") {
-    // Vercel's Edge router strictly validates project-bound domains before invoking Functions
     const fwdHost = request.headers
       .get("x-forwarded-host")
       ?.split(",")[0]
@@ -193,7 +256,6 @@ function buildTrustedHostsSet(request: NextRequest): Set<string> {
     const reqHost = request.headers.get("host")?.trim().toLowerCase();
     if (reqHost) trusted.add(reqHost);
   } else {
-    // Off-Vercel: ONLY trust loopback hosts (localhost / 127.0.0.1), never arbitrary spoofed Host headers!
     const reqHost = request.headers.get("host")?.trim().toLowerCase();
     if (reqHost && LOOPBACK_HOST_REGEX.test(reqHost)) {
       trusted.add(reqHost);
@@ -208,7 +270,9 @@ function buildTrustedHostsSet(request: NextRequest): Set<string> {
 }
 
 /**
- * Blocks Simple-Request CSRF, Referer-only CSRF, and Host+Origin pair spoofing.
+ * Fail-closed CSRF & Cross-Origin guard:
+ * Blocks Simple-Request CSRF, header-stripped requests (missing both Origin and Referer),
+ * cross-site Sec-Fetch-Site, and Host+Origin pair spoofing.
  */
 export function verifyJsonSameOrigin(
   request: NextRequest
@@ -239,7 +303,6 @@ export function verifyJsonSameOrigin(
 
   const trustedHosts = buildTrustedHostsSet(request);
 
-  // Reject spoofed Host headers immediately
   const incomingHost = request.headers.get("host")?.trim().toLowerCase();
   if (incomingHost && !trustedHosts.has(incomingHost)) {
     return {
@@ -252,10 +315,30 @@ export function verifyJsonSameOrigin(
   const originHeader = request.headers.get("origin")?.trim();
   const refererHeader = request.headers.get("referer")?.trim();
 
+  // Fail closed when both Origin and Referer are stripped/absent
+  if (!originHeader && !refererHeader) {
+    return {
+      ok: false,
+      status: 403,
+      error: "Missing same-origin verification headers.",
+    };
+  }
+
   if (originHeader) {
     let originHost: string;
     try {
-      originHost = new URL(originHeader).host.toLowerCase();
+      const parsedOrigin = new URL(originHeader);
+      if (
+        parsedOrigin.protocol !== "https:" &&
+        parsedOrigin.protocol !== "http:"
+      ) {
+        return {
+          ok: false,
+          status: 403,
+          error: "Unsupported Origin scheme.",
+        };
+      }
+      originHost = parsedOrigin.host.toLowerCase();
     } catch {
       return {
         ok: false,
@@ -274,7 +357,18 @@ export function verifyJsonSameOrigin(
   } else if (refererHeader) {
     let refererHost: string;
     try {
-      refererHost = new URL(refererHeader).host.toLowerCase();
+      const parsedReferer = new URL(refererHeader);
+      if (
+        parsedReferer.protocol !== "https:" &&
+        parsedReferer.protocol !== "http:"
+      ) {
+        return {
+          ok: false,
+          status: 403,
+          error: "Unsupported Referer scheme.",
+        };
+      }
+      refererHost = parsedReferer.host.toLowerCase();
     } catch {
       return {
         ok: false,
@@ -295,10 +389,6 @@ export function verifyJsonSameOrigin(
   return { ok: true };
 }
 
-/**
- * O(N) single-pass structural JSON depth guard to defeat deeply-nested recursion
- * and quadratic indentation memory amplification bombs before JSON.parse runs.
- */
 function exceedsJsonNestingDepth(jsonText: string, maxDepth: number): boolean {
   let depth = 0;
   let inString = false;
@@ -331,13 +421,26 @@ function exceedsJsonNestingDepth(jsonText: string, maxDepth: number): boolean {
   return false;
 }
 
+const FORBIDDEN_PROTOTYPE_KEYS = new Set([
+  "__proto__",
+  "constructor",
+  "prototype",
+]);
+
+function safeJsonReviver(key: string, value: unknown): unknown {
+  if (FORBIDDEN_PROTOTYPE_KEYS.has(key)) {
+    return undefined;
+  }
+  return value;
+}
+
 export type BoundedJsonObjectResult =
   | { readonly ok: true; readonly data: Record<string, unknown> }
   | { readonly ok: false; readonly status: 400 | 413; readonly error: string };
 
 /**
  * Enforces strict byte ceiling, maximum structural nesting depth (default 12),
- * and plain JSON object type (rejecting arrays [] and primitives).
+ * prototype-pollution key stripping, and plain JSON object root type.
  */
 export async function readBoundedJson(
   request: Request,
@@ -435,7 +538,7 @@ export async function readBoundedJson(
   }
 
   try {
-    const parsed: unknown = JSON.parse(text);
+    const parsed: unknown = JSON.parse(text, safeJsonReviver);
     if (
       typeof parsed !== "object" ||
       parsed === null ||
@@ -459,6 +562,8 @@ export async function readBoundedJson(
 
 interface RateLimitEntry {
   timestamps: number[];
+  limit: number;
+  windowMs: number;
 }
 
 const ipBuckets = new Map<string, RateLimitEntry>();
@@ -472,34 +577,99 @@ export interface RateLimitCheckResult {
   readonly retryAfterSeconds: number;
 }
 
+function pruneExpiredBuckets(now: number): void {
+  for (const [key, entry] of ipBuckets.entries()) {
+    const cutoff = now - entry.windowMs;
+    const active = entry.timestamps.filter((ts) => ts > cutoff);
+    if (active.length === 0) {
+      ipBuckets.delete(key);
+    } else {
+      entry.timestamps = active;
+    }
+  }
+}
+
+/**
+ * Non-mutating lockout check: verifies whether a bucket has ALREADY reached its
+ * configured limit without consuming a token (used BEFORE authentication checks).
+ */
+export function peekRateLimit(
+  bucketKey: string,
+  maxRequests = DEFAULT_MAX_REQUESTS,
+  windowMs = DEFAULT_WINDOW_MS
+): RateLimitCheckResult {
+  const existing = ipBuckets.get(bucketKey);
+  if (!existing) {
+    return {
+      allowed: true,
+      remaining: maxRequests,
+      retryAfterSeconds: 0,
+    };
+  }
+
+  const now = Date.now();
+  const effectiveWindow = existing.windowMs || windowMs;
+  const effectiveLimit = existing.limit || maxRequests;
+  const windowStart = now - effectiveWindow;
+  const active = existing.timestamps.filter((ts) => ts > windowStart);
+
+  if (active.length === 0) {
+    ipBuckets.delete(bucketKey);
+    return {
+      allowed: true,
+      remaining: effectiveLimit,
+      retryAfterSeconds: 0,
+    };
+  }
+
+  existing.timestamps = active;
+
+  if (active.length >= effectiveLimit) {
+    const oldest = active[0] ?? now;
+    const retryAfterSeconds = Math.max(
+      1,
+      Math.ceil((oldest + effectiveWindow - now) / 1000)
+    );
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds,
+    };
+  }
+
+  return {
+    allowed: true,
+    remaining: Math.max(0, effectiveLimit - active.length),
+    retryAfterSeconds: 0,
+  };
+}
+
 export function checkRateLimit(
   bucketKey: string,
   maxRequests = DEFAULT_MAX_REQUESTS,
   windowMs = DEFAULT_WINDOW_MS
 ): RateLimitCheckResult {
   const now = Date.now();
-  const windowStart = now - windowMs;
 
   if (ipBuckets.size >= 500) {
-    for (const [key, entry] of ipBuckets.entries()) {
-      const active = entry.timestamps.filter((ts) => ts > windowStart);
-      if (active.length === 0) {
-        ipBuckets.delete(key);
-      } else {
-        entry.timestamps = active;
-      }
-    }
+    pruneExpiredBuckets(now);
   }
 
   const existingBucket = ipBuckets.get(bucketKey);
 
   if (!existingBucket && ipBuckets.size >= MAX_TRACKED_BUCKETS) {
-    let evictedCount = 0;
-    for (const [key, entry] of ipBuckets.entries()) {
-      if (entry.timestamps.length < maxRequests) {
-        ipBuckets.delete(key);
-        evictedCount += 1;
-        if (evictedCount >= 200) break;
+    // Always prune all expired entries first
+    pruneExpiredBuckets(now);
+
+    if (ipBuckets.size >= MAX_TRACKED_BUCKETS) {
+      // NEVER evict locked-out entries (compare each entry against its OWN entry.limit!)
+      let evictedCount = 0;
+      for (const [key, entry] of ipBuckets.entries()) {
+        if (entry.timestamps.length < entry.limit) {
+          ipBuckets.delete(key);
+          evictedCount += 1;
+          if (evictedCount >= 200) break;
+        }
       }
     }
 
@@ -512,7 +682,15 @@ export function checkRateLimit(
     }
   }
 
-  const bucket = existingBucket ?? { timestamps: [] };
+  const bucket: RateLimitEntry = existingBucket ?? {
+    timestamps: [],
+    limit: maxRequests,
+    windowMs,
+  };
+  bucket.limit = maxRequests;
+  bucket.windowMs = windowMs;
+
+  const windowStart = now - windowMs;
   bucket.timestamps = bucket.timestamps.filter((ts) => ts > windowStart);
 
   if (bucket.timestamps.length >= maxRequests) {
@@ -544,17 +722,12 @@ const DEDUP_TTL_MS = 60_000;
 const MAX_FINGERPRINTS = 1000;
 let fpOpsSinceSweep = 0;
 
-function computeFastFingerprint(input: string): string {
-  let h1 = 0x811c9dc5;
-  let h2 = 0x01000193;
-  for (let i = 0; i < input.length; i++) {
-    const code = input.charCodeAt(i);
-    h1 ^= code;
-    h1 = Math.imul(h1, 0x01000193);
-    h2 ^= code;
-    h2 = Math.imul(h2, 0x85ebca6b);
+function sweepExpiredFingerprints(now: number): void {
+  for (const [key, expiresAt] of recentLeadFingerprints.entries()) {
+    if (expiresAt <= now) {
+      recentLeadFingerprints.delete(key);
+    }
   }
-  return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
 }
 
 export function claimLeadIdempotencySlot(
@@ -566,18 +739,13 @@ export function claimLeadIdempotencySlot(
   const now = Date.now();
   fpOpsSinceSweep += 1;
 
-  // Amortized sweep every 64 ops so we never run an O(N) full scan on every request
   if (fpOpsSinceSweep >= 64 && recentLeadFingerprints.size > 0) {
     fpOpsSinceSweep = 0;
-    for (const [key, expiresAt] of recentLeadFingerprints.entries()) {
-      if (expiresAt <= now) {
-        recentLeadFingerprints.delete(key);
-      }
-    }
+    sweepExpiredFingerprints(now);
   }
 
-  const canonical = `${email.toLowerCase()}|${scope}|${message.toLowerCase()}`;
-  const fp = computeFastFingerprint(canonical);
+  const canonical = `${email.trim().toLowerCase()}|${scope}|${message.trim().toLowerCase()}`;
+  const fp = computeKeyedFingerprint(canonical);
   const existingExpiry = recentLeadFingerprints.get(fp);
 
   if (existingExpiry !== undefined && existingExpiry > now) {
@@ -587,11 +755,15 @@ export function claimLeadIdempotencySlot(
     };
   }
 
-  // Strict O(1) FIFO cap so memory never grows beyond MAX_FINGERPRINTS
   if (recentLeadFingerprints.size >= MAX_FINGERPRINTS) {
-    const oldestKey = recentLeadFingerprints.keys().next().value;
-    if (oldestKey !== undefined) {
-      recentLeadFingerprints.delete(oldestKey);
+    // Sweep expired locks first so expired entries never evict an active lock
+    sweepExpiredFingerprints(now);
+
+    if (recentLeadFingerprints.size >= MAX_FINGERPRINTS) {
+      const oldestKey = recentLeadFingerprints.keys().next().value;
+      if (oldestKey !== undefined) {
+        recentLeadFingerprints.delete(oldestKey);
+      }
     }
   }
 

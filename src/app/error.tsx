@@ -13,6 +13,8 @@ export interface RouteErrorProps {
   readonly retry?: () => void;
 }
 
+const SAFE_DIGEST_REGEX = /^[A-Za-z0-9_:-]{1,64}$/;
+
 function extractDigest(err: unknown): string {
   if (
     typeof err === "object" &&
@@ -20,7 +22,8 @@ function extractDigest(err: unknown): string {
     "digest" in err &&
     typeof (err as { digest?: unknown }).digest === "string"
   ) {
-    return (err as { digest: string }).digest;
+    const raw = (err as { digest: string }).digest.trim();
+    return SAFE_DIGEST_REGEX.test(raw) ? raw : "DIGEST_REDACTED";
   }
   return "DIGEST_UNASSIGNED";
 }

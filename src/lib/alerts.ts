@@ -213,8 +213,9 @@ export async function sendContactLeadEmail(lead: {
     });
 
     if (!res.ok) {
-      const errorText = await res.text().catch(() => "");
-      console.error("[Alerts] Resend email error:", res.status, errorText);
+      const rawErrorText = await res.text().catch(() => "");
+      const safeErrorPreview = stripHeaderBreaks(rawErrorText.slice(0, 300));
+      console.error("[Alerts] Resend email error:", res.status, safeErrorPreview);
       return false;
     }
 

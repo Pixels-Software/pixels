@@ -8,6 +8,8 @@ export interface GlobalErrorProps {
   readonly retry?: () => void;
 }
 
+const SAFE_DIGEST_REGEX = /^[A-Za-z0-9_:-]{1,64}$/;
+
 function getErrorDigest(err: unknown): string {
   if (
     typeof err === "object" &&
@@ -15,7 +17,8 @@ function getErrorDigest(err: unknown): string {
     "digest" in err &&
     typeof (err as { digest?: unknown }).digest === "string"
   ) {
-    return (err as { digest: string }).digest;
+    const raw = (err as { digest: string }).digest.trim();
+    return SAFE_DIGEST_REGEX.test(raw) ? raw : "ROOT_DIGEST_REDACTED";
   }
   return "ROOT_DIGEST_NA";
 }

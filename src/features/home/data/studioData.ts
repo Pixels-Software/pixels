@@ -7,6 +7,7 @@ import type {
   StatMetric,
   WhyPixelsPillar,
 } from "@/types";
+import { sanitizeExternalHttpsUrl } from "@/utils/formatters";
 
 // Compact monochrome architectural blur placeholder (16x9 neutral concrete gradient)
 export const MONOCHROME_BLUR_DATA_URL =
@@ -267,10 +268,10 @@ export const STUDIO_DIRECT_CHANNELS = {
     "https://wa.me/201011654789?text=Hello%20PIXELS%2C%20I%20would%20like%20to%20discuss%20a%20new%20project.",
   whatsappSecondaryUrl:
     "https://wa.me/201017244898?text=Hello%20PIXELS%2C%20I%20would%20like%20to%20discuss%20a%20new%20project.",
-  discoveryCallUrl:
-    process.env.NEXT_PUBLIC_CAL_URL?.trim() ||
-    process.env.CAL_URL?.trim() ||
-    "https://cal.com/pixels-tech",
+  discoveryCallUrl: sanitizeExternalHttpsUrl(
+    process.env.NEXT_PUBLIC_CAL_URL?.trim() || process.env.CAL_URL?.trim(),
+    "https://cal.com/pixels-tech"
+  ),
 } as const;
 
 export const FOUNDERS_LIST: readonly FounderItem[] = [

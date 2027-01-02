@@ -478,14 +478,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       </span>
     );
 
-    // Render as <a> if href is provided (with strict URI scheme guard)
+    // Render as <a> if href is provided (with strict URI scheme guard stripping embedded control/whitespace chars)
     if (href) {
       const trimmedHref = href.trim();
-      const lowerHref = trimmedHref.toLowerCase();
+      const strippedForSchemeCheck = trimmedHref
+        .replace(/[\u0000-\u0020\u007F]+/g, "")
+        .toLowerCase();
       const isUnsafeScheme =
-        lowerHref.startsWith("javascript:") ||
-        lowerHref.startsWith("data:") ||
-        lowerHref.startsWith("vbscript:");
+        strippedForSchemeCheck.startsWith("javascript:") ||
+        strippedForSchemeCheck.startsWith("data:") ||
+        strippedForSchemeCheck.startsWith("vbscript:") ||
+        strippedForSchemeCheck.startsWith("file:");
       const safeHref = isUnsafeScheme ? "#" : trimmedHref;
 
       const isExternal =
